@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teresa Trueba Puyal</title>
+<meta name="claude:search" content="A simple personal website: a name that types itself out, a two-line statement, and full-width rows (About, What I've done, What I've written, What I'm reading, What I'm building) that open in place with a plus and close with a minus, then a photo of a person in fog. One grotesk typeface, black ink, thin rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap">
+<style>
+/* IDEA: Mark Farid's page (name bar, rows that open with + and close with −) in the BrainCap system.
+   BrainCap tokens: Core Black #161515 ink; white rows (she dropped the pink and the black name bar); one grotesk at 400, bold only for small-caps labels;
+   1px ink rules; 4px corners; no shadows except the pop-up. Sizes: 36 / 16 / 13.
+   PICTURE: her own photo in fog, last on the home screen, its fog melting into the white. */
+:root{color-scheme:light;--ink:#161515;--pink:#FFDFF3;--mute:#6b6b6b;--soft:rgba(22,21,21,.16);--teal:#16958A}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Schibsted Grotesk",Helvetica,Arial,sans-serif}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{padding:56px 24px 48px}
+h1{margin:0 0 14px;font-size:36px;font-weight:400;line-height:1.1;letter-spacing:-.03em;min-height:1.1em}
+.say{margin:0;font-size:16px;line-height:1.55;transition:opacity 1s ease}
+h1.typing::after{content:"";display:inline-block;width:2px;height:.85em;margin-left:4px;background:var(--ink);vertical-align:-.04em;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+body.intro .say,body.intro .top .small,body.intro .rows,body.nopic .fog{opacity:0}
+.rows{transition:opacity 1.2s ease}
+.fog{transition:opacity 1.6s ease}
+.label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+
+/* rows */
+.rows{border-top:1px solid var(--ink)}
+.row{border-bottom:1px solid var(--ink)}
+.row>summary,.row.link{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 24px;background:#fff;cursor:pointer;list-style:none;text-decoration:none;font-size:16px;transition:background .2s}
+.row>summary::-webkit-details-marker,.sub>summary::-webkit-details-marker{display:none}
+.row>summary:hover,.row.link:hover{background:#f5f5f5}
+.pm{position:relative;flex:none;width:22px;height:22px}
+.pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink);transition:transform .25s ease}
+.pm::after{transform:rotate(90deg)}
+details[open]>summary .pm::after{transform:rotate(0)}
+.panel{padding:32px 24px 48px}
+.panel>*{max-width:720px}
+.panel p{margin:0 0 14px;text-align:justify;hyphens:auto}
+.key{font-weight:700;color:inherit}
+.small{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px}
+.small .d{color:var(--mute)}
+.small a{text-decoration:none;border-bottom:1px solid var(--ink)}
+.small a:hover{border-color:transparent}
+.top .small{transition:opacity 1s ease}
+
+/* sub-rows (writing, CV) */
+.subs{border-top:1px solid var(--soft)}
+.sub{border-bottom:1px solid var(--soft)}
+.sub>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;align-items:baseline;gap:16px;padding:12px 0;cursor:pointer;list-style:none}
+.sub>summary:hover .t{text-decoration:underline}
+.sub .d{font-size:13px;color:var(--mute);white-space:nowrap}
+.sub>summary i{position:relative;width:14px;height:14px;align-self:center}
+.sub>summary i::before,.sub>summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--ink)}
+.sub>summary i::after{transform:rotate(90deg);transition:transform .25s}
+.sub[open]>summary i::after{transform:rotate(0)}
+.sub[open]>summary .t{font-weight:400}
+.piece{padding:8px 0 40px}
+.ebody{display:grid;gap:14px}
+.ebody p{margin:0;font-size:16px;line-height:1.6;text-align:justify;hyphens:auto}
+.ebody{display:grid;gap:14px;padding:0 2px 24px;max-width:62ch}
+.ebody p{font-size:17px;line-height:1.55}
+.ebody h3{margin:10px 0 0;font-weight:700;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+.ebody .epi{font-style:italic;color:var(--mute)}
+.ebody .lede{font-size:18px;line-height:1.5;border-left:2px solid #16958A;padding-left:14px}
+.ebody .dir{font-style:italic;color:var(--mute)}
+.ebody.script p{margin:0 0 .7em}
+.ebody.script b{font-weight:600;letter-spacing:.02em}
+.ebody ul.flier{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.ebody .poem{font-size:16px;line-height:1.7;letter-spacing:.02em}
+.ebody .refs{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13px;line-height:1.4;color:var(--mute)}
+.ebody.script p{margin:0 0 .4em}
+.ebody p,.ebody .lede,.ebody .poem,.ebody ul.flier{font-size:16px}
+.ebody h3,.ebody .refs{font-size:13px}
+.ebody .refs a{overflow-wrap:anywhere}
+.ebody .poem,.ebody.script p,.ebody .epi{text-align:left;hyphens:manual}
+
+/* CV inside "What I've done" */
+.cv h3{margin:28px 0 8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cv h3:first-child{margin-top:0}
+.cv ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--soft)}
+.cv li{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.cv .y{flex:none;font-size:13px;color:var(--mute);white-space:nowrap;padding-top:2px}
+.cv a{text-decoration:none}
+.cv li.has{display:block;padding:0}
+.cv li.has summary{display:flex;justify-content:space-between;gap:16px;padding:10px 0;cursor:pointer;list-style:none}
+.cv li.has summary::-webkit-details-marker{display:none}
+.cv li.has summary .r::after{content:" +";color:var(--mute)}
+.cv li.has details[open] summary .r::after{content:" −"}
+.cvd{padding:0 0 14px;font-size:16px;line-height:1.55;text-align:justify;hyphens:auto}
+.cvd p{margin:0 0 6px}
+.cvd ul{border:0;padding-left:18px;list-style:disc;display:grid;gap:4px;text-align:left}
+.cvd li{display:list-item;border:0;padding:0}
+.det .cl{display:block;margin:0 0 8px}
+.det .cl .w{display:block;font-size:13px;font-weight:700;color:var(--mute)}
+.det .cl.dr .w::after{content:" · draft";color:var(--teal)}
+.det .plink,.cvd .plink{display:inline-block;margin-top:8px;font-size:13px;font-weight:700}
+
+/* photo */
+.fog{position:relative;display:flex;justify-content:center;overflow:hidden;padding-top:8px}
+.fog img{display:block;width:min(100%,760px);height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 100%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 28%,#000 42%),linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 28%,#000 42%),linear-gradient(to right,transparent 0%,#000 16%,#000 84%,transparent 100%);mask-composite:intersect}
+@media(max-width:600px){.fog img{width:100%;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 28%,#000 42%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.25) 14%,rgba(0,0,0,.7) 28%,#000 42%)}}
+
+/* Monocultures pop-up */
+.mono{position:fixed;right:16px;bottom:16px;z-index:20;width:min(360px,calc(100vw - 32px));background:var(--teal);color:#fff;border-radius:4px;padding:18px 44px 18px 18px;display:grid;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(16px);opacity:0;transition:transform .5s ease,opacity .5s ease}
+.mono.on{transform:none;opacity:1}
+.mono[hidden]{display:none}
+.mono p,.mono h2{margin:0}
+.mono h2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.mono .fb{font-size:16px;line-height:1.45}
+.mono .fd{font-size:13px;line-height:1.5;opacity:.9}
+.mono .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;border-radius:4px}
+@media(max-width:600px){.top{padding:40px 16px 36px}.row>summary,.row.link{padding-left:16px;padding-right:16px}.panel{padding:24px 16px 40px}.sub>summary{grid-template-columns:minmax(0,1fr) 14px}.sub .d{grid-column:1;grid-row:2}}
+/* WRITTEN: an index (year · title · kind), each piece opens in a quiet full-page reader */
+.wlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--soft)}
+.wlist a{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--soft);text-decoration:none}
+.wlist .y{font-size:13px;color:var(--mute)}
+.wlist .t{transition:transform .35s ease}
+.wlist .d{font-size:13px;color:var(--mute)}
+.wlist a:hover .t{transform:translateX(8px)}
+.reader{position:fixed;inset:0;z-index:40;background:#fff;overflow-y:auto;opacity:0;transform:translateY(24px);transition:opacity .45s ease,transform .45s ease}
+.reader.on{opacity:1;transform:none}
+.reader[hidden]{display:none}
+body.reading{overflow:hidden}
+.rbar{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--soft);font-size:13px}
+.rk{color:var(--mute)}
+.rx{font:inherit;font-size:13px;background:none;border:0;padding:6px 0;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--ink)}
+.rin{max-width:640px;margin:0 auto;padding:56px 24px 80px}
+.reader .piece{padding:0}
+.reader .piece .meta{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.reader .piece h2{margin:0 0 36px;font-size:36px;font-weight:400;line-height:1.1;letter-spacing:-.03em}
+.reader .piece .close{display:none}
+.rnav{display:flex;justify-content:space-between;gap:24px;margin-top:64px;padding-top:20px;border-top:1px solid var(--soft);font-size:13px}
+.rnav a{text-decoration:none;max-width:45%}
+.rnav a:hover{text-decoration:underline}
+.rnav .next{text-align:right;margin-left:auto}
+@media(max-width:600px){.wlist a{grid-template-columns:3.2em minmax(0,1fr)}.wlist .d{grid-column:2}.rbar{padding:12px 16px}.rin{padding:40px 16px 64px}}
+/* quiet links: grey, no underline; the invitation stands out a little */
+.top .small a{border:0;color:var(--mute);transition:color .2s}
+.top .small a:hover{color:var(--ink)}
+.top .small a.cta{color:var(--ink);border-bottom:1px solid var(--ink)}
+.top .small a.cta:hover{border-color:transparent}
+.contact{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.contact a{text-decoration:none;border-bottom:1px solid var(--ink)}
+.contact a:hover{border-color:transparent}
+body{padding-bottom:96px}
+/* wide screens: open text sits in a column from one third across, so the width is used and lines stay readable */
+@media(min-width:1000px){.panel{padding-left:calc(100% / 3)}.panel>*{max-width:680px}}
+/* justified, but no broken words */
+.panel p,.ebody p,.cvd{hyphens:none;-webkit-hyphens:none}
+/* buttons (BrainCap: Core Black, 4px) */
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:4px;font-size:16px;text-decoration:none;color:var(--ink);background:#fff;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#fff;color:var(--ink)}
+.contact-btns{padding:0 24px;margin:40px 0 0}
+@media(min-width:1000px){.contact-btns{padding-left:24px}}
+/* building */
+.panel p.big{font-size:36px;line-height:1.15;letter-spacing:-.03em;text-align:left;margin:0 0 24px;max-width:16em}
+/* reading */
+.reading .label{margin:0 0 10px}
+.reading .label:not(:first-child){margin-top:40px}
+.rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--soft)}
+.rlist li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--soft)}
+.rlist .t a{text-decoration:none}
+.rlist .t a:hover{text-decoration:underline}
+.rlist .d{font-size:13px;color:var(--mute);text-align:right}
+@media(max-width:600px){.rlist li{grid-template-columns:minmax(0,1fr)}.rlist .d{text-align:left}}
+/* WRITTEN as a journal's contents page */
+.journal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.journal li{border-top:1px solid var(--ink)}
+.journal a{display:grid;gap:8px;padding:16px 0 32px;text-decoration:none}
+.journal .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.journal .t{font-size:36px;line-height:1.08;letter-spacing:-.03em;transition:color .2s}
+.journal .x{font-size:16px;line-height:1.5;color:var(--mute);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.journal a:hover .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media(min-width:1000px){#written .panel>*{max-width:none}#written .panel{padding-left:24px}}
+@media(max-width:700px){.journal{grid-template-columns:minmax(0,1fr)}}
+/* calmer journal: no rules, smaller titles */
+.journal{gap:8px 48px}
+.journal li{border-top:0}
+.journal a{padding:14px 0 22px;gap:4px}
+.journal .k{font-size:11px;color:var(--mute)}
+.journal .t{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.journal .x{font-size:13px;-webkit-line-clamp:2}
+@media(min-width:1200px){.journal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.toc li{border-bottom:0;padding:7px 0}
+.rlist li{border-bottom:0}
+.rlist{border-top:0}
+/* inside the rows, nothing larger than the row names */
+.panel p.big{font-size:16px;line-height:1.55;letter-spacing:0;max-width:none;margin:0 0 14px}
+.jname{font-size:20px;line-height:1.1;letter-spacing:-.02em}
+.jcover{aspect-ratio:auto;min-height:200px}
+/* contact: two quiet links under the rows */
+.contact-line{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 0;padding:0 24px;font-size:16px}
+.contact-line a{text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:1px}
+.contact-line a:hover{border-color:transparent}
+@media(max-width:600px){.contact-line{padding:0 16px}}
+/* home fills the window: name at the top, rows and contact at the bottom edge */
+.home{min-height:100svh;display:flex;flex-direction:column}
+.home .rows{margin-top:auto}
+.home .contact-line{margin:22px 0 28px}
+body{padding-bottom:0}
+</style>
+</head>
+<body>
+<div class="home">
+<header class="top">
+  <h1 id="name" aria-label="Teresa Trueba Puyal">Teresa Trueba Puyal</h1>
+  <p class="say">Information systems, neuroscience, AI, philosophy, education and impact.<br>My curiosity lies where they meet.</p>
+</header>
+
+<div class="rows">
+  <details class="row" id="about">
+    <summary>About<span class="pm" aria-hidden="true"></span></summary>
+    <div class="panel">
+      <div class="about">
+    <p>When I studied Information Systems, I learned to see the world as a set of systems: structures with inputs, feedback loops, breaking points, and a capacity to reorganise. That led me toward <b class="key">complex adaptive systems</b> and, eventually, toward the most intricate one of all: the <b class="key">brain</b>.</p>
+    <p><b class="key">Yoga and meditation</b> became a sustained practice of observing how a nervous system settles itself, how attention can be trained, how the body holds what the mind has not yet processed. A contemplative tradition can describe the experience of regulation with great subtlety. It cannot explain the mechanism. For that I needed neuroscience.</p>
+    <p>Neuroscience led me back to machines. If <b class="key">attention</b> can be trained and a nervous system can learn to settle itself, what happens to a mind when more and more of its thinking runs through AI? AI ethics governs what we let machines do to our work. I want to know what our systems are allowed to do to our minds.</p>
+    <p>That question is <b class="key">philosophical before it is technical</b>. It is also a question about learning: a mind becomes what it practises. That is why <b class="key">education and impact</b> keep pulling me back, to the people on the other side of every system and to what actually changes for them.</p>
+    <p>I once believed, as many do, that you change the world out there or you change yourself within. I have come to see these as one system. Where you stand to <b class="key">observe it is a choice, not a boundary</b>.</p></div>
+      <p>I teach yoga and pranayama. And I whistle very well.</p>
+    </div>
+  </details>
+  <details class="row" id="done">
+    <summary>What I’ve done<span class="pm" aria-hidden="true"></span></summary>
+    <div class="panel"><div class="cv">
+    <h3>Now</h3>
+    <ul>
+      <li class="has"><details><summary><span class="r">Co-founder, <a href="https://braincap.org">BrainCap</a></span><span class="y">2026 –</span></summary><div class="cvd"><p>Co-founder, with Daniel Aguilera.</p><a class="plink" href="https://braincap.org" target="_blank" rel="noopener">braincap.org ↗</a></div></details></li>
+      <li class="has"><details><summary><span class="r">Master’s in Neuroscience and the Humanities, <a href="https://www.fundaciontatiana.com/formacion/neurociencia-y-humanidades/">CINET</a></span><span class="y">2026 –</span></summary><div class="cvd"><p>Master’s student in Neuroscience and the Humanities at the International Centre for Neuroscience and Ethics (CINET), Fundación Tatiana, Madrid.</p><a class="plink" href="https://www.fundaciontatiana.com/formacion/neurociencia-y-humanidades/" target="_blank" rel="noopener">fundaciontatiana.com ↗</a></div></details></li>
+    </ul>
+    <h3>Work</h3>
+    <ul>
+      <li class="has"><details><summary><span class="r">Senior Impact Analyst, <a href="https://www.impactbridge.com">Impact Bridge</a></span><span class="y">2025 – 2026</span></summary><div class="cvd"><p>Senior Impact Analyst at Impact Bridge, the largest impact-investing asset manager in Spain.</p><ul><li>c. €500M under management; one debt fund and one equity fund.</li><li>First-time impact frameworks across two funds and a c. €400M multilateral fundraise.</li><li>Sector-specific KPIs in ambiguous contexts, such as Local Energy Communities.</li><li>Internal courses on AI and systems thinking.</li><li>Impact classes for 200+ CaixaBank employees.</li></ul><a class="plink" href="https://www.impactbridge.com" target="_blank" rel="noopener">impactbridge.com ↗</a></div></details></li>
+      <li class="has"><details><summary><span class="r">Business Analyst, Digital, McKinsey &amp; Company</span><span class="y">2023 – 2025</span></summary><div class="cvd"><p>Designed and delivered the first industry-wide Responsible AI roadmap for a telecom association; the methodology was codified across industries.</p><ul><li>Business Analyst, Digital.</li><li>An AI ethics lecture and hackathon in San Diego, rebuilt at IE University, where it is now mandatory training for all BBA students.</li><li>McKinsey’s global AI Trust work, applied across five industries.</li><li>Strategic and regulatory risk of high-risk vendors in the 5G network of Spain’s largest telecom operator.</li><li>Sales funnel of a US media company: conversion from 14% to 25%.</li><li>Commercial strategy for a major retailer’s Christmas toy campaign; technology and infrastructure needs for a new gigafactory in Spain.</li></ul></div></details></li>
+      <li class="has"><details><summary><span class="r">Junior Product Specialist, Clarity AI</span><span class="y">2022 – 2023</span></summary><div class="cvd"><p>Brought natural gas and nuclear energy into the EU Taxonomy logic for 40,000+ companies, shipped in under three months.</p><ul><li>Junior Product Specialist, Product Research and Innovation. Remote from Lisbon, New York team.</li><li>Analysed how algorithm logic changes moved ESG data for 30,000+ companies, in Python and SQL.</li><li>Wrote a public article setting out the firm’s position in a highly visible regulatory controversy.</li><li>Client requests and research covering 80+ companies.</li></ul></div></details></li>
+      <li class="has"><details><summary><span class="r">Intern, IBM Consulting</span><span class="y">2020</span></summary><div class="cvd"><p>Internship. I was drawn by its work on AI Ethics and Quantum; I saw them as innovators and pioneers.</p><ul><li>Cloud-based R&amp;D.</li></ul></div></details></li>
+    </ul>
+    <h3>Education</h3>
+    <ul>
+      <li class="has"><details><summary><span class="r">BSc Information Systems Management, IE University</span><span class="y">2018 – 2022</span></summary><div class="cvd"><p>BSc Information Systems Management. Class representative for four years; helped redesign the degree with its new director during the pandemic. Tech Debate Club, Best Speaker.</p><ul><li>GPA 8.9/10. Academic Excellence Scholarship.</li><li>Dean’s List, with honours in Strategy and Business Dynamics, Professional Deontology, Personal Branding, Global Challenges and Open Innovation.</li><li>Thesis: impact management in electrification investments in Sub-Saharan Africa.</li><li>IBM and Microsoft Moonshot, Silver Award. Vodafone Campus Lab Innovation Center.</li><li>Student moderator, AI Ethics panel, Tech IE 2021.</li><li>Internships at Impact Bridge and IBM Consulting.</li></ul></div></details></li>
+      <li class="has"><details><summary><span class="r">International Baccalaureate (41/45)</span><span class="y">2018</span></summary><div class="cvd"><p>PYP, MYP and the IB Diploma.</p><ul><li>IB Diploma: 41/45.</li><li>Extended Essay: alcohol as a demerit good, and an evaluation of Systembolaget.</li></ul></div></details></li>
+    </ul>
+    <h3>Teaching</h3>
+    <ul>
+      <li><span class="r">AI ethics lectures, IE University and San Diego</span></li>
+      <li class="has"><details><summary><span class="r">Yoga and pranayama</span><span class="y">2016 –</span></summary><div class="cvd"><p>Yoga and meditation enter, and stay.</p><ul><li>2023: 300 hours of yoga teacher training</li><li>2025: Vipassana. Ten days of silence.</li><li>2025: 300 hours of yoga teacher training</li><li>Teaching yoga and pranayama: mindfulness, body awareness and self-regulation.</li><li>Tutoring students with learning disabilities in physics, mathematics, economics and philosophy; supporting self-organisation and digital wellbeing through Catch Up.</li></ul></div></details></li>
+      <li><span class="r">Tutoring students with learning disabilities</span></li>
+    </ul>
+    <h3>Also</h3>
+    <ul>
+      <li class="has"><details><summary><span class="r">Student council, President 2017–2018</span><span class="y">– 2018</span></summary><div class="cvd"><p>Twelve years on the student council at school, including fundraising for Aldeas Infantiles.</p><ul><li>President, 2017–2018.</li></ul></div></details></li>
+    </ul>
+    </div></div>
+  </details>
+  <details class="row" id="written">
+    <summary>What I’ve written<span class="pm" aria-hidden="true"></span></summary>
+    <div class="panel"><ol class="journal"><li><a href="#counting-what-we-keep"><span class="k">Short essay · November 2026</span><span class="t">Counting What We Keep</span><span class="x">Suppose a firm offloads more of its work to AI each quarter and, to ration the tokens, logs every task: tokens spent, hours saved, a grade from 0 to…</span></a></li><li><a href="#jachi"><span class="k">Poem · December 2022</span><span class="t">Jachi</span><span class="x">Escucho tu aullido a lo lejos, en el mar / proviene del faro, me pongo a remar. / A la isla del aire quisiste escapar, / persigues lagartijas día y…</span></a></li><li><a href="#digging-mites"><span class="k">Short story · October 2022</span><span class="t">Digging Mites</span><span class="x">Back in the day I also felt the mites. I even scared my cat away because I thought she was the responsible one for my itch. I miss Luna. To this day…</span></a></li><li><a href="#the-banality-of-evil"><span class="k">Short essay · April 2022</span><span class="t">The banality of evil</span><span class="x">If I knew that by attempting to answer I would question the nature of my own existence, and the very nature of questions themselves, I would have…</span></a></li><li><a href="#the-roman-society-our-oldest-mirror"><span class="k">Short essay · February 2022</span><span class="t">The Roman Society: Our Oldest Mirror</span><span class="x">Every thirty meters, one of the 6000 slaves was crucified on the way to Rome. The Third Servile war marked a new paradigm to the Romans. On the way…</span></a></li><li><a href="#value-in-humans"><span class="k">Short essay · November 2021</span><span class="t">Value in humans</span><span class="x">Daniel Kahneman's Thinking Fast and Slow taught me that heuristics are practical approaches to the thought that produce best guesses. The reliance on…</span></a></li><li><a href="#ode-to-privacy"><span class="k">Short essay · October 2021</span><span class="t">Ode to privacy</span><span class="x">The word risk derives from the early Italian "riscare" which means to dare. In this sense, risk is a choice rather than a fate. The actions we dare…</span></a></li><li><a href="#the-colour-of-truth-is-green"><span class="k">Poem · Spring 2021</span><span class="t">The colour of truth is green</span><span class="x">Noxious sand to hamper the wheels. / Yet pedal until it aches to heal. / The sand ‘born anew’, now a beach. / One that was once out of reach. / Wring…</span></a></li><li><a href="#whacked-without-an-obituary"><span class="k">Play · April 2018</span><span class="t">Whacked without an obituary</span><span class="x">An absurdist play based on Sergei Korolev, the Sputnik engineer whose jaw was broken in a Soviet interrogation and who, decades later, died because…</span></a></li><li><a href="#the-tie-that-strangled-my-dreams"><span class="k">Poem · Spring 2016</span><span class="t">The tie that strangled my dreams</span><span class="x">ALONE I WAS WHEN I STOOD / IMPORTANT AND ELEGANT BEHIND MY SUIT. / SUPERFICIAL TALKS, CARELESS DAYS, / HEAVY BRIEFCASES, / I’M WANDERING THE WRONG…</span></a></li></ol></div>
+  </details>
+  <details class="row" id="building">
+    <summary>What I’m building<span class="pm" aria-hidden="true"></span></summary>
+    <div class="panel">
+      <p class="big">I have worked in other people’s systems. Now I build my own.</p>
+      <p>I co-founded BrainCap with Daniel Aguilera. BrainCap measures what people add to their work with AI, so organisations can grow judgment instead of just output.</p>
+      <p class="btns"><a class="btn dark" href="https://braincap.org">BrainCap</a></p>
+    </div>
+  </details>
+</div>
+<p class="contact-line"><a href="https://calendar.app.google/tJSAmup1J7Z8dvNLA">Get 30 minutes with me</a><a href="https://www.linkedin.com/in/teresa-trueba/">LinkedIn</a></p>
+</div>
+
+
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="Reading" hidden>
+  <div class="rbar"><span class="rk"></span><button class="rx" type="button" aria-label="Close">Close</button></div>
+  <div class="rin"><article class="piece" id="p-counting-what-we-keep" hidden><p class="meta">Short essay · November 2026</p><h2>Counting What We Keep</h2><div class="ebody">
+        <p class="epi">Cosmos Institute × Inherent essay contest, Prompt 2</p>
+        <h3>One more offload</h3>
+        <p>Suppose a firm offloads more of its work to AI each quarter and, to ration the tokens, logs every task: tokens spent, hours saved, a grade from 0 to 5. Soon the log is used to judge people. The pattern is not hypothetical. A health algorithm, bought from a vendor, was asked to predict which patients would cost the most, as a proxy for who was sickest. It did that well, yet ranking by need instead would have more than doubled the share of Black patients flagged for extra care (Obermeyer et al.). Two things failed. The thinking was offloaded: the health systems bought the task along with the tool. And the metric was wrong: cost stood in for sickness. The firm’s log risks both at once. Productive organizations need the opposite: judgment kept in house, and metrics designed by people who have thought about what they are for.</p>
+        <p>The worry is that, measured this way, we stop practising the judgment only we have and, like machines trained on rewards, learn to hack the measure.</p>
+        <p>This matters because no metric is neutral. Choosing what to count is choosing what to want, and that choice is judgment: not the cleverness of finding the means to a goal but the practical wisdom of wanting the right ends and answering for them. Judgment grows only through practice and difference, so offloading it buys comfort now and fragility later. BrainCap measures what people add to their work with AI, so organizations can grow judgment instead of just output.</p>
+        <h3>What cannot be offloaded</h3>
+        <p>Accepting any claim means deciding how bad it would be to be wrong, which is a value judgment (Rudner). AI makes output cheap, so everyone looks more productive even as they lose the ability to do the work: in a field experiment with about a thousand high-school maths students, those given an unrestricted GPT-4 tutor solved more practice problems with it, then, once it was taken away, scored 17 percent lower on the exam than students who never had it (Bastani et al.).</p>
+        <p>Judgment does not grow alone. It is part of a system with agency, autonomy and privacy. Agency is the small act: trying, doubting, pushing back. Autonomy is what those acts build over time: ends that are one’s own. Judgment is wanting the right ends. You can be autonomous and wrong; judgment without autonomy serves someone else’s ends.</p>
+        <p>Choosing to delegate to AI protects autonomy, not judgment: a free choice can still leave people unable to tell if the work is right. Privacy is the room where practice can fail without being scored. Factory workers shielded from observation experimented more and produced more; watched, people perform for the measure (Bernstein). Take one away and the others decay. Flourishing, what people are really able to do and be, is the system working, not one part maximised (Nussbaum; Sen). Seeing is learned too.</p>
+        <p>Murdoch argued that we can only choose within the world we have learned to see. Cajal and Golgi used the same silver stain and drew opposite conclusions. A shared AI model is today’s stain.</p>
+        <p>Judgment has to be individual, or it is just the model’s. Easy performance often means shallow learning (Soderstrom and Bjork). The larger risk is sameness. Organizations learn from the people who deviate from their rules (March). When everyone works through the same model, fewer deviate and the organization stops learning. Banks that share a risk model react to a shock the same way, and one shock becomes a crisis (Danielsson). That is an algorithmic monoculture. Difference is not good in itself, but without it nobody notices the error and everyone falls together.</p>
+        <h3>Offloading on a contract</h3>
+        <p>So the remedy is not less offloading but conscious, reversible offloading.</p>
+        <p>Each person keeps a contract of hypotheses. They see patterns in how they work with AI: where they doubt it, where they take its first answer, where they push it somewhere it would not go alone. Each pattern is a hypothesis, not a verdict. People choose which to strengthen, which to lose and what to hand over, and revise the contract as their ends change, as the philosopher John Dewey saw ends revised in action. An imposed contract would be one more metric chosen by someone else.</p>
+        <p>Hypotheses that hold become shared skills. Others can take them on as challenges: a way to check a model or disagree well. They are what the historian Lorraine Daston calls thick rules, examples that still need judgment to apply.</p>
+        <p>Delegation is earned. A task moves to the AI once someone else has seen that the person can still do it. What counts most is what the work has because this person was involved, and a person judges that, not a score.</p>
+        <p>Managers are users too, with the most judgment at stake: they choose what gets counted. Yet even they see only aggregates. The contract belongs to the person and goes with them.</p>
+        <h3>When offloading pays</h3>
+        <p>This is how judgment raises performance. Organizations solve routine problems low down and pass exceptions up to those who know more (Garicano). With AI, the routine goes to machines, so the value is in the exceptions, and only practised people can handle them.</p>
+        <p>Any rewarded measure gets gamed (Campbell). Privacy protects autonomy, but judgment needs feedback. So readings stay private and formative, and others verify only what the person chooses to show, because feedback aimed at the self can harm performance (Kluger and DeNisi). Rewards go to teams. The evidence is young, so this should be tested, not assumed.</p>
+        <p>An organization can start on Monday: pick one critical piece of work, count who can still do it without AI, set the rule for earning delegation, and reward the team when the count rises. Next year, a review could show, if the person shares it, what the metrics missed. The health systems did not lack a good model. They lacked someone who asked what it was for. Organizations that keep people asking, and count who still can, will offload more and fail less.</p>
+        <h3>Works cited</h3>
+        <ul class="refs"><li>Bastani, Hamsa, et al. “Generative AI without Guardrails Can Harm Learning: Evidence from High School Mathematics.” Proceedings of the National Academy of Sciences, vol. 122, no. 26, 2025, e2422633122.</li><li>Bernstein, Ethan S. “The Transparency Paradox: A Role for Privacy in Organizational Learning and Operational Control.” Administrative Science Quarterly, vol. 57, no. 2, 2012, pp. 181–216.</li><li>Campbell, Donald T. “Assessing the Impact of Planned Social Change.” Evaluation and Program Planning, vol. 2, no. 1, 1979, pp. 67–90.</li><li>Danielsson, Jón. “The Emperor Has No Clothes: Limits to Risk Modelling.” Journal of Banking &amp; Finance, vol. 26, no. 7, 2002, pp. 1273–1296.</li><li>Daston, Lorraine. Rules: A Short History of What We Live By. Princeton UP, 2022.</li><li>Dewey, John. Human Nature and Conduct. Henry Holt, 1922.</li><li>Garicano, Luis. “Hierarchies and the Organization of Knowledge in Production.” Journal of Political Economy, vol. 108, no. 5, 2000, pp. 874–904.</li><li>Kluger, Avraham N., and Angelo DeNisi. “The Effects of Feedback Interventions on Performance: A Historical Review, a Meta-Analysis, and a Preliminary Feedback Intervention Theory.” Psychological Bulletin, vol. 119, no. 2, 1996, pp. 254–284.</li><li>March, James G. “Exploration and Exploitation in Organizational Learning.” Organization Science, vol. 2, no. 1, 1991, pp. 71–87.</li><li>Murdoch, Iris. The Sovereignty of Good. Routledge, 1970.</li><li>Nussbaum, Martha C. Creating Capabilities: The Human Development Approach. Harvard UP, 2011.</li><li>Obermeyer, Ziad, et al. “Dissecting Racial Bias in an Algorithm Used to Manage the Health of Populations.” Science, vol. 366, no. 6464, 2019, pp. 447–453.</li><li>Rudner, Richard. “The Scientist Qua Scientist Makes Value Judgments.” Philosophy of Science, vol. 20, no. 1, 1953, pp. 1–6.</li><li>Sen, Amartya. Development as Freedom. Oxford UP, 1999.</li><li>Soderstrom, Nicholas C., and Robert A. Bjork. “Learning versus Performance: An Integrative Review.” Perspectives on Psychological Science, vol. 10, no. 2, 2015, pp. 176–199.</li></ul>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-jachi" hidden><p class="meta">Poem · December 2022</p><h2>Jachi</h2><div class="ebody">
+        <p class="poem" lang="es">Escucho tu aullido a lo lejos, en el mar<br>proviene del faro, me pongo a remar.<br>A la isla del aire quisiste escapar,<br>persigues lagartijas día y noche sin parar.<br>La luna está llena, no quieres entrar.<br>Te sientas tranquilo sin correa ni collar.<br>Retama y romero, te paras a olfatear.<br>Marcaste mis casas: las convertiste en hogar.<br>No pediste nunca mucho, ni te dejaste domar.<br>De tu espíritu aprendimos, de tu silencio a callar.<br>¿A dónde te fuiste? ¿Quisiste explorar?<br>No fue suficiente amor, montaña ni mar.<br>A un alma tan libre se le aprende a amar,<br>hasta que la verdad se asoma en tu realidad.<br>Y llueve sin parar,<br>son las lágrimas de dios<br>que te dejaron escapar<br>corta tu presencia<br>de la vejez te quisiste librar<br>destino o suerte</p>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-digging-mites" hidden><p class="meta">Short story · October 2022</p><h2>Digging Mites</h2><div class="ebody">
+        <p>Back in the day I also felt the mites. I even scared my cat away because I thought she was the responsible one for my itch. I miss Luna. To this day I search for her in the trash. It might also be a habit. I don’t find so much food anymore, maybe people have actually started caring about food waste, or maybe it's just the fact that I am no longer that hungry. I can't tell you it was easy, no, all I am addicted to now is cinnamon bubble gum and tobacco. But you know, everything is relative. Everything has changed so much, I feel like I’ve been through it all. Yet there's only four seasons and really Lisbon hasn’t changed all that much. There is a stable breath that one can always go back to. But I was young, and boredom wasn’t really part of me. “Raina Ana Felipa” they used to call me. I thought it was because I was punky, pretty and fun. But maybe I was just dumb and pathetic for helping everyone who reached out. I exchanged my help and my drugs for a good time. Then worse comes to worse and no one helps you. Anarchists are usually nicer to approach. Eventually we made friends, we met at the Mercado de Arroios at night.</p>
+        <p>A couple musicians who had a lot of free food for playing in front of the supermarket shared in exchange for some beers or cigarettes. It's funny, 20 years ago I used to be an event organizer and musical manager. I am pretty sure the kid was Toni’s son. I actually recognized the guitar but never told him. I wouldn’t want Toni to know I was hanging out there. There was a point in time where I really didn't care what anyone thought. At some level it tasted like freedom. But you don’t know how disgusting it gets. I remember that the police avoided us, as we knew deep down that someone would gladly be taken to sleep in a bed and use a shower. Little by little, an organization got me hooked on methadone shots. I did all they asked. I needed their housing plan to go to the doctor. I was having some problems with my thyroids, cancer actually. I had lost 17 kilograms, my teeth were crooked, and had just lost another baby. I thought that maybe I could go back to the countryside, back to where I am from. The rich hippie from the NGO explained to me the deal: I paid 30% of my income and would get a home. In my head, 30% of 0 is 0. They really think we don’t know how to read and write. What they don’t know is that money is not that hard to get. It's also easy to lose. But easier than that is to lose hope of getting out of your shit, when a week feels eternal. A week in that state means nothing in retrospect but everything all at once when living it. So I moved to “os corralitos”. I got raped for the first time in these shelters. We were put to live in a basement, actually 4 floors under the ground. The paranoia from the mites might have started there. I lived with hundreds of other people like me. And trying to get clean was not easy. It's so hard to recover from an addiction when your physical health is so fragile. But at the same time it is so hard to have good physical health when you’re addicted. Everything just felt hopeless, and yet here I was, still Ana Felipa living one more day. I used to get all of my clothes from the street. I remember once, the rich hippie complimented my style by asking where that trash was, that she “would love to go shopping one day”. I have never been aggressive but I really did feel like smashing the only chair in the room on her head.</p>
+        <p>That night, at the park some lost twenty-something listened to me ramble on about my life. Deep down we knew I wanted her money and she wanted food for thought and to feel grateful for all the luxuries she took for granted. However, she really did help me get my head straight, and she gave me a pack of tobacco. The next day I went to the office to complain. I was going to ask for my money back. I had my rights as well as a customer. As I waited, I saw a flier:</p>
+        <p class="flier"><b>Streetonauts by the numbers</b></p>
+        <ul class="flier"><li>1,017,460 Distributed Syringes</li><li>411,026 Distributed Condoms</li><li>2478 People contacted in homelessness situation</li><li>7969 Consumers of psychoactive substance contacted</li><li>2728 social referrals, 3856 health referrals</li><li>76 People integrated with housing projects.</li></ul>
+        <p>That's what I was to them: a number. I had prepared a speech with the girl in the park that night to ask for tangible things and articulate my story. I looked at the paper she had torn from her notebook, I looked at the flier. I went to the receptionist and asked for a pen. I wrote down “SO WHAT?”, signed by my name and phone number and gave it to one of the staff members. I was lucky she worked as well as a social assistant. Things started happening, I guess the universe got tired of fucking with me and I got access to a doctor. It felt nice to have someone that didn’t think my health issues weren’t my own fault. Little by little I worked on my happiness pyramid which now I have learnt it’s known as the Maslow’s Pyramid of Basic Needs. I started with my physical health, and got a subsidy from the government for going to the countryside and a job in the fields. At one point I got my daughter back which helped me so much to recover emotionally. I will forever be grateful for how loving and easy it was for her to forgive me. I guess that comes from the father. Sometimes we laugh together because we will never know. She started an NGO. Yesterday she showed me her annual report. Guess what I saw: “housing trees by the numbers”. I guess things are just as complicated as you want them to be.</p>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-the-banality-of-evil" hidden><p class="meta">Short essay · April 2022</p><h2>The banality of evil</h2><div class="ebody">
+        <p class="epi">“In the beginning was the word” (John 1:1)</p>
+        <p>If I knew that by attempting to answer I would question the nature of my own existence, and the very nature of questions themselves, I would have maybe chosen to respond in a more distant manner. However, due to the huge alignment risk we are faced with as humans, I think I owe it to myself, and to the reader an innocent and humble attempt to give a creative answer with the tools and knowledge available to me. When addressing this issue, we might use the resources provided by philosophers in the attempts of studying morality and the “problem of evil”. One could think of moral evil as for instance those crimes against humanity committed by humans on purpose. To make this issue tangible, the term was coined after the second world war and shaped the evolution of the Universal Declaration of Human Rights that have given birth for some of us, to our most globalized goals (SDGs). After the Holocaust, many in search of explaining evil have recurred to the question of why normal citizens became systematic murderers in Nazi Germany. According to psychologist George Bernard Shaw, “what a man is depends upon his character; but what he does, and what we think of what he does depends upon his circumstances”. Since I am no expert in the Holocaust, probably the reasons I outline are just biased pieces of the puzzle I found relevant to challenges I am interested on like the ethical implications of technological innovations. Since they also, in my opinion share root causes like the dehumanization of people, the systemic complexity of such problems and the confusing nature of the outcomes. So, before I ramble on, please keep in mind that my initial questions were the following:</p>
+        <p>1. The first being, the circumstances in that particular point in space and time that made citizens capable of such evil acts.</p>
+        <p>2. The second, more profound in my opinion is, whether these citizens were evil in nature.</p>
+        <p>3. Finally, if the study of such nature can help prevent future societies become evil.</p>
+        <h3>Dehumanization and evil</h3>
+        <p>During the US Holocaust Museum Memorial of 2017, the conversation attempted to explain how the dehumanization of Jewish, Jehovah’s Witnesses, Homosexuals and communists among many other “state enemies” was key in the creation of a systemic killing machine. The dehumanization was needed for war territorialism and other propaganda purposes. But how did the citizens who were exempt from the state enemy category follow through such cruel orders? Distancing oneself from the roles of what they excused as “work” was necessary. In the end, not just people carrying out crimes in the camp, but bureaucrats or “desk murderers” were also part of the equation. In fact, Hannah Arendt, in her Banality of Evil essay attempts to reason not the evilness of these people, but their banality. In 1961, during the trial of Eichmann, she concluded that this man, responsible for the deaths of too many innocent lives, was not inhumane or sadistic, but a plain bureaucrat, unoriginal, who was just following orders without much thought or consideration.</p>
+        <p>For me, this is a more frightening conclusion than thinking of sadistic nature of men. The reason I find this relevant is because we all are guilty to some degree of certain banality nowadays, especially as complexity rises and our individual power is reduced by the distancing technologies to our conscious efforts of survival. Last year MIT shed some light on how “the food delivery service Eleme, owned by Alibaba, built a Bluetooth tracking system to make “instant delivery” a reality”. For some, it might reduce the conscious efforts needed to eat. Although consciousness is a highly abstract term that cannot be coined exactly, some believe that consciousness “the becoming aware of oneself and the surroundings” might have been the main reason why some species evolved to be able to find food and other needs characteristic of survival. It is important to mention that the technologies used for these systems like AI and transportation (and their use of energy) carry practical ethical implications. However, human innovations to survive and evolve can come from new science and technology that created new industrial revolutions that shift our understanding of values and ethical paradigms. Perhaps, thousands of years ago, killing, something nowadays to be worthy of ethical punishment, was needed to survive tribalism. The normalized practices of today, like the mass production of beef, poultry and pork or the unsustainable fishing practices might be horrible sins of tomorrow. This not only varies in time, but also in space, which raises to ethical questions of universal moralism. That being said, there is some banal truth into why we continue to live our lives distanced from the degradation of the environment or the infringement of human rights. We don’t question the supply chains of the products we use at a systemic level, and we are okay with the moral implications of our food supplies. We don’t mind the child labor behind our iPhone. There are thousands of issues and a high accessibility to information about them, and yet we continue to live our lives distanced and normalized by the evil nature of what Schnaiberg describes of our treadmills of production. Going back to Dr. Christopher Browning, when posed the question of how the Nazi regime had faith that the German workers would carry out the tasks given, he explains that they relied besides camaraderies associated to military practices still used today, the primary reason was that they had not received much friction, but full compliance. This for me is exemplified in the common cyclist anecdote that inspired the play The Last Cyclist that propaganda in the Nazi regime would claim that “The Jews and the cyclists are responsible for all of our misfortunes!” And people answered, “why cyclists?”. For me, this is an example of how sometimes, through manipulation societies can be tested for how easily one can be distracted from small scale issues that can potentially escalate at indescribable magnitudes. For instance, there is more and more knowledge on the ethical implications of AI nowadays, but little have been the noticeable changes in the fields. For instance, some studies on robotics claim that the disengagement with ethics in the field is a form of tacit dehumanization. There are many biases in jail preventive systems or credit machine learning algorithms that discriminate against a particular race. There are still issues regarding how automation will affect employment, how privacy can be at risk, and even claims that surveillance capitalisms are a huge threat to our democracies. However, all the feedback that the power and authorities (public and private) receive are behind these advancements, as they get little friction on their small and “innocent” infringement of our constitutions and human rights, that somehow gives rise to potential more radical disturbances to occur in the future. However, the problem is more complex than that and the reason to why change is slow does not imply evilness in the field of AI ethics.</p>
+        <h3>The complexity of the system of evil</h3>
+        <p>So, do high tech companies just have to slow down what they are doing? Should some just stop their economic activity? Perhaps we should all become activists, empowered citizens defending our ideologies and beliefs and fight for better societies in hope of reclaiming true morality. These are dangerous perhaps as well.</p>
+        <h3>My own banality of evil</h3>
+        <p>Sub political action and fear appeals suggesting that as individual consumers or whistleblowers in the case of (AI ethics) can be enough for change. Another assumption is that a big factor of this complex economical problem is due to individual aggregated demand which have led to a rise in marketing for corporate social responsibility that slow down the change required. The change of some of the issues require much more systemic action. Collaboration and open innovation in support of governments, private companies, startups, investors, regulators and scientists are needed. In part, I do believe frameworks like the Global Sustainable Goals and institutions that support and create them are important to have some sort of moral framework which might help better decision making. Decision making, is complex and has been around for as long for all of human history. Now decision making has been partly outsourced to artificial intelligence, and like humans AI also use heuristics that are biased in nature. In this regard, Louis Rosenberg, CEO of unanimous.ai uses a sort of biomimicry, in the form of swarm intelligence that is ”the collective behavior of decentralized, self-organized systems, natural or artificial” to make better predictive systems. He claims it to be a natural step in social evolution of many species like honeybees in their successful attempt of optimizing decision making behind finding new homes. He argues that it is useful to acknowledge that the intelligence of the sum is greater than the individual parts. Quite opposed to the reductionist school of thought that leads to the materialist notion that free will is one aspect of the consciousness and that the consciousness is not dependent of physics but the consequence. This leads us to think that consciousness can be the result of understood physical properties. Attempts of quantum computing like the Orchestrated Objective Reduction Theory, explores the possibility that quantum mechanics can be applied to the human brain. If this were true it could be one of science latest developments of answering the dualism of mind and matter, and that our emotions, qualia and our understanding of right and wrong cannot be explained by physics or rational knowledge as of today.</p>
+        <p>Of course, in order for this to really be given as an axiom and have applicability of creating a paradigm shift in the human era, we need to understand how Einstein’s Theory of General relativity and gravity can be compatible with quantum mechanics. Many attempts, like string theory or “the theory of everything” are being studied. Whether we will know this or not is still unknown, but there is a possibility as many scientific imaginations have become true. However, these theories although not explainable with intuition, have some practical applications and mathematical certainty that shape the way we interact with science. That is why maybe thinking of a new paradigm, might not be far-fetched. Take Newton’s gravity theories that led to the rise of technologies for the first industrial revolution. Or when electromagnetisms were incorporated into scientific tools such as lasers and microprocessors, we came to the industrial revolution in which we live today. Why not believe then that a new revolution where more understanding of the consciousness, the free will and the evil can be found. In which by having that knowledge, we might be able to prevent such things from happening.</p>
+        <h3>The other side of the coin</h3>
+        <p>Here comes my greatest fear in this regard. What if we outsource these developments to AI black boxes that have not been understood? Artificial Intelligence in a way does not understand about human values. This contrary to intuition doesn’t mean that it is value neutral. Langdon Winner’s Artifacts have Politics, explains how architecture itself can carry political values. For instance, the construction of the Reichsautobahn, the autobahn system which was marketed as “Hitler Roads” that used propaganda to make citizens believe that it employed Germans. Or the Roman Roads, that eventually got them to have such a huge empire. Or more banal objects like subway benches one cannot lay down on to stop homeless from sleeping there.</p>
+        <p>This politic I believe is embedded in the daily banal technologies we use like instant delivery of food, social media or search engines. And to some extent, I find some banality of evil that makes us indirectly contributors to the repercussions that these technologies might cause to some. By giving away our privacy with little resistance, to what extent are we harming those that suffer from the lack of it? For instance, let’s imagine someone that cannot get a Covid vaccination not because they don’t want it, but because for health issues, they can’t. If everyone accepts the lack of privacy in disclosing your vaccination state as a requirement to continue functioning in some areas of our lives, we are marginalizing those that can’t even if we accept the former condition to be morally acceptable. It is impossible to understand all implications of your everyday choices and it is very difficult to avoid harming someone. As for some, good wouldn’t exist without bad, and today although there are still huge inequalities in the world, some could argue average human quality standards have increased, and absolute poverty has decreased. So how do we avoid participating in the complex unintended immoral outcomes? Should we become some modern version of Thoreau and seek isolation?</p>
+        <p>This may not be the most sustainable option as humans are social animals, and that can explain why collective action might be more efficient. However, when organized resistance is fed with horrible economic, political and strong ideologies, the outcome is dangerous. Many extreme ideologies and “evil” power structures have arisen from noble causes fighting for inequality. As seen in history again and again, the liberator can become a tyrant. For the initial question, it is harder to answer. Shall we give up and accept a standpoint where we just accept the absurd and cruel nature of existence? Hard Determinism like the one thinking that your actions, might be causing the systemic outcomes, especially in regard to the participation of surveillance capitalism and applied to other fields such as climate change can also lead to abandonment of aspirations, excuse morale and pessimistic nihilism. And all of this is without talking about another aspect of the human condition: hope.</p>
+        <h3>Final Reflection: The confusing hope</h3>
+        <p>Probably this is the hardest part to write about. Usually, I have been told that storytelling is very important in the communication of a message. Especially when highlighting such negative problems or trying to shed light on a complex thought of yours. How do we avoid the “so what?” feeling after reading such reflections?</p>
+        <p>How can we avoid the Shackleton’s syndrome of trying to embed narratives in our stories so that we get a source of hope? Is it really that hope motivates us?</p>
+        <p>During the research to write this essay, I have dived deep into the different views of some religions on the matter of evil. For instance, whether the existence of evil is enough to deny the existence of a God, and whether somehow, we have some sort of free will within the moral frameworks. Whether it is in ancient Egypt tombs, in Zoroastrianism’s Hinduism or Abrahamic religions, all define some sort of moral spectrum to which evil exists in. There are indeed many interpretations of what the hope in Pandora’s box actually meant, and whether if it was a gift or revenge. Whether we have hope in the afterlife, or in the balance of the one we live in, whether we have hope for our community, for our meanings, hope is a virtue (ordinal or theological) that has persuaded millions to do good and bad. In Nietzsche’s later interpretations of hope, he turned from having a quite pessimistic view to having a more colorful perspective. In fact, he referred to hope as a “rainbow”. In the sense that hope now was good as we hope for hope to be good. This deception itself might be beneficial to us as it might encourage us to enjoy life. In my humble opinion, somehow, hope links in this context the connection between the ethics and the aesthetics of human beings.</p>
+        <p>The more information we have on the complexity of our systems, and the more we learn about them, the narratives that serve us as explanations as to why we shall hope increase in complexity too. In light of the overload of alarming information in the mass media, and the continuous fear appeals exacerbated by social media polarizing algorithms we cannot fall into carelessness. One could argue that the opposite of emotionality is not rationality but carelessness. This carelessness can result in evil and that is why we need to channel our emotions with stories of hope and actionable pathways. This is where aesthetics and art come into the picture.</p>
+        <p>Although my current interest is focused on ethics, I have learnt not only that aesthetics has a big intersection when it comes to complex adaptive systems, but that this could be true to all fields really. That we need a lot of diversity to solve some of the biggest challenges. Of course, different races, genders and backgrounds but especially it is important to generate cognitive diversity. And it is only then when we are capable of understanding different elements of a complex adaptive system. We need creativity since in a complex adaptive system like the world we live in, at least one factor is not able to be measured. This is exactly the reason why creativity and intuition from a diverse cognitive swarm of people might need to turn the available information into knowledge and add some creativity and intuition for it to become wisdom.</p>
+        <p>So, no matter the level of education of a nation, no matter the ways in which we learn to measure and understand factors that lead to evil leadership or acts, there is an intangible element, one we cannot know for now, not even with the most advanced quantum theories to justify the randomness and complexity of evil. And to some extent I believe that our imagination, creativity, intuition and faith have a big role to play in deciding how we can channel this uncertainty individually but also as human beings.</p>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-the-roman-society-our-oldest-mirror" hidden><p class="meta">Short essay · February 2022</p><h2>The Roman Society: Our Oldest Mirror</h2><div class="ebody">
+        <p>Every thirty meters, one of the 6000 slaves was crucified on the way to Rome. The Third Servile war marked a new paradigm to the Romans. On the way to leadership, accompanied by many civil wars and tensions, was Julius Caesar, supported by Crassus and Pompey; the latter turning to be a direct enemy and driving force to his murder. Just 25 years later, the Republic was an Empire, after the Fourth Civil War and before the Third Century Crisis, the Pax Romana was installed. This was crucial to the economic development and territorial expansion of the Empire.</p>
+        <p>This meant that their values, laws, economy, culture, and governance were being implemented across the Mediterranean Sea. The peace during the time, secured the trading networks and that brought economic prosperity. The complexity of the “Roman System” incremented, as well as their achievements and risks. Just like our economic growth through globalization.</p>
+        <p>Some of the major achievements and innovations are legacy systems of our current society. They created the foundations of our irrigation and water management systems. Enforced Roman law and secured our borders using professional militaries. After 2000 years, we still have similar civil infrastructure like road networks. We trade and farm, have accounting systems, we have socio-economic inequalities, including slaves and, profound need for Gods and Deities to provide sense to our existence.</p>
+        <p>War was an essential tool and driver for the Roman achievements. Although it was a moral matter for citizens to engage in war, the true decision was left to governance: the senate during the Republic and later to the emperor alone. Values, attached to moral principles, were one of the key functional factors of the Roman society. There was a mixed background of kings and the divine. However, gradually there was a clearer separation of rulers and their Gods. However, the senate substituted the decision-making process based on morality judgements, which gave rise to much more debate and dialogue, elevating the importance of education and critical thinking. (Maria Milani, 2017).</p>
+        <p>Unsurprisingly we also share major risks like climate events and their effect on harvest, devastating diseases such as diarrhea or pandemics such as the Antonine Plague, that affected their war strategies against the Germanics. That weakened the value-tradeoffs that led to tensions like the civil wars that removed the valued stability. Also, scarcity of resources ruled economies. Soil exhaustion and adverse weather increased poverty and debt. When it comes to innovation, Romans were known for working with what they had to improve and innovate. Governance and rulers had to manage, mitigate, and adapt to these risks. They found new sources of knowledge and instrumenta through cultural diversity to overcome their obstacles. We are a continuation of their legacy to a certain extent. (Harper, 2016).</p>
+        <p>People suffered the value tradeoffs of these decisions, the most vulnerable and poor, ended up rebelling, and even some sort of social security with grain was asked for. According to the British Museum, possibly up to 20% of the Roman empire’s population was enslaved. They had different occupations, degrees of autonomy and there was some degree of social mobility (some were freed). Although the depth of the impact of slaves is not quantified, they were an important role in society. Morality was the backbone of society, as it explains the use of wars and slaves embedded in their strategies. Strategies from their leaders, highly correlated with achievements and benefits. (The British Museum).</p>
+        <p>Social order was completely changed by hereditary ruling. No pension plans for emperors. Emperors had a great responsibility for life: avoid civil war at all costs. The fear of losing power came from the fear of dying, which exaggerated the feeling of paranoia. To maintain power, one must be in control of the risks. (Devillier Donegan Enterprises, 2006).</p>
+        <p>In this case being “born a leader” is literal, as in having been born or adopted into the right conditions to be able to lead. This was not a possibility for the rest of the Romans, a big part was killed in mandatory battles to obtain citizenship rights and status, others were slaves, and others were born women. In this case the attributes of the leader affected on the way they governed. As mentioned earlier, these risks had to be mitigated and presented and as the empire grew until the defense of territories were natural ecosystems, the complexity of the Roman system exponentially increased the pressure on the responsible members.</p>
+        <p>Romans shared strong common values despite tensions which helped them achieve the integration of new conquests and solve internal issues with tensions across social structures. As democracy declined, and values were changed in the structure of society, the citizens lost their devotion to national service and source of honor and was being severely affected by growing inequalities, political violence, and lack of effort in maintaining strong political institutions. According to the International Monetary Fund (IMF), at the beginning of the 2nd century BCE, the money acquired from the expansions of territory brought “a new class of super-wealthy Romans created financial instruments to package debt, resell it, and invest the profits in infrastructure projects.” The populist reforms that this caused got new leaders like Gaius Marius, after the killing of the Gracchus brothers, to prove the corruption of social leaders. Or even Julius Caesar, who employed brutal force for socialist reforms and ended up being an autocratic leader.</p>
+        <p>The climate events like the Roman Climate Optimum or the Late Antique Little Ice Age had such effects on agriculture and peace that the IMF concludes that these climate events like drought in Eurasia, had huge impacts in the fall of the Empire, in fact “this started a domino effect of mass migration across the Roman frontier, ultimately leading to the collapse of the western empire in the fifth century.” (Annett &amp; Lipsky). The huge expansion of the system shows us clearly the achievements that paved the way, and the legacy that remains. To an extent where our leadership styles are mirrored, and society must face the same risks with a strong moral guide through the complexity of value trade-offs and scarce resources. That might explain why when it comes to sustainability, we are still stumbling over the same stone. Only time and weather will tell.</p>
+        <p class="epi">Nature’s first green is gold, Her hardest hue to hold. Her early leaf’s a flower; But only so an hour. Then leaf subsides to leaf. So Eden sank to grief, So dawn goes down to day. Nothing gold can stay. (“Nothing Gold Can Stay by Robert Frost | Poetry Foundation”)</p>
+        <h3>Bibliography</h3>
+        <ul class="refs"><li>Annett, A., &amp; Lipsky, J. (s.f.). Ancient Rome offers lessons on the importance of sustainable development. FINANCE &amp; DEVELOPMENT, MARCH 2019, VOL. 56, NO. 1. Obtenido de <a href="https://www.imf.org/external/pubs/ft/fandd/2019/03/ancient-rome-and-sustainable-development-annett.htm" target="_blank" rel="noopener">https://www.imf.org/external/pubs/ft/fandd/2019/03/ancient-rome-and-sustainable-development-annett.htm</a></li><li>Devillier Donegan Enterprises. (2006). The Roman Empire in the First Century. Obtenido de Emperors: <a href="https://www.pbs.org/empires/romans/empire/emperors.html" target="_blank" rel="noopener">https://www.pbs.org/empires/romans/empire/emperors.html</a></li><li>Harper, K. (2016). The Environmental Fall of the Roman Empire. MIT Press. Obtenido de The Environmental Fall of the Roman Empire: <a href="https://direct.mit.edu/daed/article/145/2/101/27329/The-Environmental-Fall-of-the-Roman-Empire" target="_blank" rel="noopener">https://direct.mit.edu/daed/article/145/2/101/27329/The-Environmental-Fall-of-the-Roman-Empire</a></li><li>IISD. (15 de February de 2018). SDG Knowledge Hub. Obtenido de The Essence of Leadership for Achieving the Sustainable Development Goals: <a href="https://sdg.iisd.org/commentary/generation-2030/the-essence-of-leadership-for-achieving-the-sustainable-development-goals/" target="_blank" rel="noopener">https://sdg.iisd.org/commentary/generation-2030/the-essence-of-leadership-for-achieving-the-sustainable-development-goals/</a></li><li>Maria Milani. (2017). Maria Milani. Obtenido de Ancient Roman Moral Principles: <a href="https://mariamilani.com/ancient_rome/moral_principles_ancient_romans.htm#:~:text=The%20Ebbs%20and%20Tides%20of,community%20in%20a%20hostile%20environment" target="_blank" rel="noopener">https://mariamilani.com/ancient_rome/moral_principles_ancient_romans.htm#:~:text=The%20Ebbs%20and%20Tides%20of,community%20in%20a%20hostile%20environment</a></li><li>Merrill, T. W., &amp; Smith, H. E. (2007). The Morality of Property.</li><li>The British Museum. (s.f.). Obtenido de Slavery in ancient Rome: <a href="https://www.britishmuseum.org/exhibitions/nero-man-behind-myth/slavery-ancient-rome#:~:text=Scholars%20estimate%20about%2010%25%20(but,and%20ten%20million%20were%20enslaved" target="_blank" rel="noopener">https://www.britishmuseum.org/exhibitions/nero-man-behind-myth/slavery-ancient-rome#:~:text=Scholars%20estimate%20about%2010%25%20(but,and%20ten%20million%20were%20enslaved</a></li><li>Watts, E. (s.f.). Mortal Republic.</li></ul>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-value-in-humans" hidden><p class="meta">Short essay · November 2021</p><h2>Value in humans</h2><div class="ebody">
+        <p>Daniel Kahneman's Thinking Fast and Slow taught me that heuristics are practical approaches to the thought that produce best guesses. The reliance on heuristics causes predictable biases in their direction. Biases are patterns of thought that produce illogical results and are sometimes seen as systematic errors.</p>
+        <p>However, my favorite part of the book is the very beginning where he explains the methodology and the roots of how this book was brought to life:</p>
+        <p>"Our research was a conversation. We invented questions and joyfully examined our intuitive answers."</p>
+        <p>I think this is a very appealing way of obtaining knowledge. One huge limitation I see about my thesis is that I have to do it alone when I am certain that the task requires a lot of diverse experiences and different disciplines and backgrounds.</p>
+        <p>Individually, I can search for answers like Alice in Wonderland's asking existing literature: "Would you please tell me where to go from here?"</p>
+        <p>However, that depends not only on "where you want to go", but who is coming along the way. Because of the accelerated rate of change of technology, the lagger's dilemma has made us fail to see the utopias we could look for in tech. However, sometimes these undiversified narratives are dystopias to others.</p>
+        <p>It makes sense due to the dynamic and idiosyncratic values we each have embedded in our very nature. The continuous and fast-paced iteration of agile tech development and deployment has left the human ability to process the effects behind. Our computational power of questioning the systemic consequences that it is having in our cultures is a very complex task. However, evaluating and discussing value trade-offs that are embedded in these innovations must be considered to maximize the potential benefits they have as tools to human beings and our habitats.</p>
+        <p>Partly thanks to Dr. Zuboff's Fight for a human future at the new frontier of power, I understood what it is of technology that awes me. According to Dr. Zuboff's book: Surveillance Capitalism, capitalism evolves in response to the needs of people in a time and place. These needs of course change according to our values; dynamic in nature that varies across space and time.</p>
+        <p>Nonetheless, they are accepted as a driving force in ethical decision-making. The same process is based on heuristics that lead us, humans, to be where we are today. Except that today, too much decision-making power is outsourced to artificial intelligence. The dormant and emergent values of human beings are left to be inferred by machine learning algorithms that feed themselves through the data we produce. Data that is biased and in many cases, just the mere act of collecting such data goes against basic human principles and rights like privacy, autonomy, and human dignity.</p>
+        <p>This data is then processed with insights and context to produce information and knowledge.</p>
+        <p>"Knowledge is Power, France is Bacon." When my penny dropped, I realized that with power comes responsibility and that Dr. Zuboff was right: we are facing a new frontier of artificial power. One that will continue to transform and evolve along with our emerging technologies.</p>
+        <p>To my eyes, we must include human values and goals into the tools we create. This paradigm shift could result in a good shot at solving some pressing challenges like hunger, climate, equality, justice, and freedom if only we slow down, reconnect with our species and our ecosystem and think through the values of open innovation.</p>
+        <p>We must focus on asking the right questions before finding the solutions. Ethics can not only mitigate risk by reducing its negative externalities. It should harness the true potential of innovation.</p>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-ode-to-privacy" hidden><p class="meta">Short essay · October 2021</p><h2>Ode to privacy</h2><div class="ebody">
+        <p>The word risk derives from the early Italian "riscare" which means to dare. In this sense, risk is a choice rather than a fate. The actions we dare to take, which depend on how free we are to make choices, are the story of what risk is all about. And that story helps us define what it means to be a human being. - Peter L Bernstein, Against the Gods.</p>
+        <p>Slight levels of paranoia in societies have been proven to be an evolutionary benefit if properly prioritized and managed to alert a risk. We live under distributed and centralized data processors that are fed by the sacrifice of our autonomy, privacy and, to some extent, our individuality as algorithms are "artifactualized" in order to have political and commercial power over our individual choices.</p>
+        <p>Biased technologies that improve mass surveillance are rising at a much faster rate than their regulations since politicians are unable to see all of the consequences or applications of such advances. People do not have access to these source codes and therefore have no power over them as machine learning is a black box, sometimes to programmers.</p>
+        <p>Today, it is unclear what data can be subject to appropriation and to what extent this data privacy is an absolute fundamental right when dealing with such relative risks and benefits to the individual and the public. There is a very interesting debate on whether privacy is denying access to something or the control over what we deem private.</p>
+        <p>Kevin Macnish exemplifies this by questioning whether someone obtaining your diary would be an invasion of privacy or whether this is only true for when they read it. The issue with the second is that once you lose control of your privacy, you need to trust the person that has access to it. Extrapolating this question to mass surveillance, if the CCTV network was embedded with real time biometric recognition, you need to trust the surveillant authority that they will be ethically infallible.</p>
+        <p>Why you shouldn’t want to be surveilled has nothing to do with “having done nothing wrong,” as this depends solely on the relative definition of “wrong” by the surveillance authority that may vary with time and location. To hide something, like the content of one’s diary does not mean you’ve done something wrong but rather that the activity gains value by remaining private.</p>
+        <p>As with privacy you obtain many values like fostering relationships with others and oneself, security as you protect yourself from being judged from relative information that might harm your reputation or position in any aspect of your life and you also protect yourself from being subject to manipulation from political or corporate surveillance.</p>
+        <p>Personal or private data is very valuable and yet now, it empowers public and economic actors much more than it does to a single person. According to European legislation, this data is no longer personalized once it is anonymized, so that economic and public actors can still benefit from the advantages of “big data” feeding into the machine-learning algorithms without any risk to the individual.</p>
+        <p>However, these risks have not been properly mapped out for the individual to provide ethical consent as no individual alone could possibly understand how their personal data or their metadata that has little value to themselves could end up feeding deterministic algorithms shaping whether you get a job, credit, who you will end up voting, or where you will shop.</p>
+        <p>Protecting your privacy in the end protects your freedom of taking risks embedded with individual choices and, to some extent, living your life with dignity.</p>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-the-colour-of-truth-is-green" hidden><p class="meta">Poem · Spring 2021</p><h2>The colour of truth is green</h2><div class="ebody">
+        <p class="poem">Noxious sand to hamper the wheels.<br>Yet pedal until it aches to heal.<br>The sand ‘born anew’, now a beach.<br>One that was once out of reach.<br>Wring your clothes, see what’s real.<br>I vow with a sense of awe<br>at that speech you chose.<br>Oh, the throats of those creeks<br>for he who dives in, will forgive.<br>A matter of days, songs, or weeks;<br>Grief is the most precious price to pay,<br>for the cherished price you had one day.</p>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-whacked-without-an-obituary" hidden><p class="meta">Play · April 2018</p><h2>Whacked without an obituary</h2><div class="ebody script">
+        <p class="epi">Written with Alba, Tomo and Lucía</p>
+        <p class="lede">An absurdist play based on Sergei Korolev, the Sputnik engineer whose jaw was broken in a Soviet interrogation and who, decades later, died because that injury meant he couldn’t be intubated. I led the concept and designed the interrogation scene, lighting and costumes, exploring the frustration of an outcome undone by a flaw in the process.</p>
+        <h3>Scene I</h3>
+        <p class="dir">(Operating room. Korolev is lying down with a blanket on top of him and two doctors “operating him”. Heart monitor beeping simulating heart arrest until there is a flat line. Then the narrator starts speaking)</p>
+        <p><b>NARRATOR:</b> Isn’t that a great sound to die to? And what about the how? Just beautiful. I always dreamt of going this way. Ahh <i>(looks under the sheet on the table where KOROLEV is)</i> wonderful, and look at me. Outstanding. You’d think the stress would’ve damaged my body. What, no answer? Ah, I guess you really don’t know what I’m talking about. After all you don’t even know who I am.</p>
+        <p><b>DOCTOR 1:</b> Time of death. 17:16</p>
+        <p><b>NARRATOR:</b> Whoops too late. Now I’m <i>(pause: searching for euphemisms)</i> well, dead.</p>
+        <p>That’s all.</p>
+        <p>I loved escaping my life; and what better way to do this than by watching TV? I loved watching TV on Mondays. Mondays are always tough.</p>
+        <p><b>XENIA:</b> Honey....Honey....Sergei, tell me you got the potatoes? <i>(pause)</i> What are you doing watching TV? You haven’t taken out the trash yet. For god’s sake, lazy piece of ass I am married to.</p>
+        <p class="dir">(LOOKS AT AUDIENCE WAITING FOR KOROLEV’S RESPONSE)</p>
+        <p><b>XENIA:</b> You? What do you ever do? You come home and just watch TV. Or lock yourself in your room. I don’t know if you have forgotten, but we have a child. I’m the only one that works around here, but you don’t seem to care, the only thing you care about is your work or the toys you fly around in your room. You’re about as useful as your penis.</p>
+        <p class="dir">EXIT XENIA</p>
+        <p><b>NARRATOR:</b> So, here’s the situation. Soviet Union. Stalin. 1938. The Great Purge. You all know what I’m talking about, and if you don’t, let me tell you something: it wasn’t pretty. We were pressured into a state of paranoia, ratting out our neighbours to get on Stalin’s good side or “pay our debts to the state.” Either way, I was caught up in the middle. What you just saw was a typical day in my life. You just saw my wife, Xenia, complaining about whatever popped into her mind. I think she just really enjoyed pissing me off. Like if it was her new hobby. After Nat was born, it all just got worse. I really think she got some kind of postpartum depression. Or maybe that's just how marriages work. Or women. So I went off to the market, happy wife, happy life.</p>
+        <h3>Scene II</h3>
+        <p class="dir">Sounds of the marketplace are heard. Busy street.</p>
+        <p><b>NARRATOR:</b> I was off to a rough start.</p>
+        <p><b>GUARD 1:</b> Sit.</p>
+        <p><b>GUARD 2:</b> Let's cut it short. In brief, you have been denounced. You have one chance to explain.</p>
+        <p class="dir">(LOOKS AT AUDIENCE WAITING FOR KOROLEV’S RESPONSE)</p>
+        <p><b>GUARD 1:</b> Shut up.</p>
+        <p><b>GUARD 2:</b> Now, we are going to read some statements. Agree or disagree.</p>
+        <p><b>GUARD 1:</b> You have worked with some of the best Soviet designers at the 4th Experimental Section aircraft design bureau OPO-4 headed by Paul Aimé Richard.</p>
+        <p><b>NARRATOR:</b> Agree</p>
+        <p class="dir">(LOOKS AT AUDIENCE very rapid interventions throughout this scene)</p>
+        <p><b>GUARD 2:</b> You did not stand out in this group, but while so employed you also worked independently to design a glider capable of performing aerobatics.</p>
+        <p><b>GUARD 1:</b> In 1930 you became interested in the possibilities of liquid-fueled rocket engines to propel airplanes while working as a lead engineer on the Tupolev TB-3 heavy bomber.</p>
+        <p><b>GUARD 2:</b> You became the Deputy Chief of the institute, where you supervised development of cruise missiles and a manned rocket-powered glider.</p>
+        <p><b>GUARD 1:</b> You published "Rocket Flight in Stratosphere" in 1934</p>
+        <p><b>GUARD 2:</b> On 10 April 1935, your wife gave birth to your daughter, Natasha; and you moved out of your parents' home and into your own apartment in 1936</p>
+        <p><b>GUARD 1:</b> You are the chief engineer at RNII. Developing work on rocketry, with particular focus on the area of stability and control.</p>
+        <p><b>GUARD 2:</b> You developed automated gyroscope stabilization systems that allowed stable flight along a programmed trajectory.</p>
+        <p><b>GUARD 1:</b> You have been deliberately slowing down the work of the research institute.</p>
+        <p class="dir">(ADRIANA gets phone call. This is an outline, don’t need to stick to the script)</p>
+        <p><b>ADRIANA:</b> Lo siento <i>(picks up phone)</i>, Sí?... vale muchísimas gracias....no a ustedes. Que tenga un buen día.</p>
+        <p><b>LAURA:</b> Tía cuántas veces lo ha hecho</p>
+        <p><b>INÉS:</b> Y encima lo coge, pero apaga el móvil.</p>
+        <p><b>ADRIANA:</b> Lo siento, pero tenían que llamar para una entrevista! Si no fuese importante obviamente no cogería! Encima que os estoy haciendo un favor! Continuad y ya está!</p>
+        <p><b>INÉS:</b> Encima te enfadas tú.</p>
+        <p><b>BEA:</b> No pasa nada, seguid con la escena.</p>
+        <p><b>GUARD 1:</b> You have been deliberately slowing down the work of the research institute.</p>
+        <p><b>GUARD 2:</b> Really? Well that’s surprising.</p>
+        <p><b>GUARD 1:</b> Ivan Kleimenov, Georgy Langemak, and Valentin Glushko all agree on this.</p>
+        <p><b>GUARD 2:</b> Now, let him talk Nicolay, I think he has something to tell us</p>
+        <p><b>GUARD 1:</b> You are a filthy enemy of the state.</p>
+        <p><b>GUARD 2:</b> Maybe all he needs is a little motivation? What if we talk to your wife about your friend? What’s her name? Olga?</p>
+        <p><b>GUARD 1:</b> Nina Ivanovna</p>
+        <p><b>GUARD 2:</b> Yes. Pretty girl. Would be a shame if anything happened to her.</p>
+        <p><b>GUARD 1:</b> I heard that your daughter’s birthday is coming up soon. How old is she, little Natasha?</p>
+        <p><b>GUARD 2:</b> I think she’s three</p>
+        <p><b>GUARD 1:</b> We asked you a question <i>(puts pressure on KOROLEV)</i></p>
+        <p><b>GUARD 2:</b> Well maybe we should pay her a visit</p>
+        <p><b>NARRATOR:</b> I told you Mondays were rough.</p>
+        <p><b>GUARD 2:</b> Again.</p>
+        <p><b>GUARD 1:</b> You are the chief engineer at RNII. Developing work on rocketry, with particular focus on the area of stability and control.</p>
+        <p><b>GUARD 2:</b> You have been deliberately slowing down the work of the research institute.</p>
+        <p><b>NARRATOR:</b> Disagree</p>
+        <p class="dir">(interrogation sound)</p>
+        <p><b>NARRATOR:</b> His hand came in hard and caught me on the side of the face. Once. And again. And again. They kept me there, “surviving on less than an hour’s sleep a day and experiencing hallucinations. I was afraid I was going out of my mind.”</p>
+        <p><b>GUARD 1:</b> You have been deliberately slowing down the work of the research institute.</p>
+        <p class="dir">(Spotlight on the GUARDS. Interrogation sounds. GUARDS stare at the audience impassively)</p>
+        <p class="dir">(Spitting sounds are heard. Blackout)</p>
+        <p><b>GUARD 2:</b> Agreed.</p>
+        <p class="dir">(NARRATOR comes forward)</p>
+        <p><b>NARRATOR:</b> My mouth was throbbing, my head pounding, I was spitting blood. Oh yes that’s what that sound is. But don’t worry. I lived. <i>(sarcastic)</i></p>
+        <h3>Scene III</h3>
+        <p class="dir">(Dark stage, focus on the speech)</p>
+        <p><b>COURT CLERK:</b> All rise, this court is now in session. His honor Judge Vasiliy Vasilievich Ulrikh presiding <i>(ENTER JUDGE all remain standing until the JUDGE says to sit down)</i></p>
+        <p><b>JUDGE (Vasiliy Vasilievich Ulrikh):</b> You may be seated. <i>(KOROLEV sits down on the floor)</i> Are all parties present?</p>
+        <p><b>NARRATOR:</b> It’s fair to say that I never had a chance. This was a joke, a damn kangaroo court set up to make sure that no one could say they were condemned without a trial. You can almost hear the jury hopping from here if you listen closely. My fate was set as soon as those traitors uttered my name. So much for comradeship. But hey, at least I had time to talk to them at the camp and work it out <i>(ironic)</i></p>
+        <p><b>JUDGE (Vasiliy Vasilievich Ulrikh):</b> Court is adjourned.</p>
+        <p><b>NARRATOR:</b> <i>(laughs sardonically)</i> They didn’t ask me how I pleaded. They read my indictment and sentenced me. 10 years to a gulag. First I was destined to the mines at Kolyma.</p>
+        <p><b>LAURA:</b> Oye Beatriz puedes repetir la parte de comradeship, es que hay algo que no me cuadra.</p>
+        <p><b>BEA:</b> “So much for comradeship”</p>
+        <p><b>LAURA:</b> Ves hay algo ahí que no funciona, no sé si es como lo dices o lo que decís.</p>
+        <p><b>BEATRIZ:</b> La verdad es que contigo no importa cuántas veces o cómo lo diga, siempre va a estar mal.</p>
+        <h3>Scene IV</h3>
+        <p class="dir">(Siberian Gulag. PRISONERS are working, topographies)</p>
+        <p><b>NARRATOR:</b> Same clothes. Same hair. Doing the same jobs. It’s easy to get confused, I guess that’s why they would sometimes give us numbers... <i>(prevalent sarcastic tone)</i> They had me for a while in the mines at Kolyma, in the freezing cold. Some of us lost fingers from frostbite. I lost my teeth, a lot of us died. Sometimes I wished I did. But, you know what they say, be careful what you wish for. I managed to live through this ordeal, and was moved to Sharaska, a gulag camp designed for engineers, scientists; in other words, people who might still be useful to Stalin in the future. So we got our own special camp. We were allowed to work on what we did best since it was in the USSR’s interest to win the space race, and after all they were getting free work. Ah the joys of communism. After 4 years working here, designing projects, improving aircraft propellers, I was granted my freedom, as long as I kept working for the government. Their generosity is to be admired. I returned to the outside world, and I was looked upon with disgust. After all I was a confessed enemy of the state. So I had to make amends and join the communist party, like a good Soviet would. But I was luckier than the others, I was one of the 200 out of 600 that survived.</p>
+        <p><b>ADRIANA:</b> Tía ten más cuidado, que tienes el ritmo en el culo.</p>
+        <p><b>INÉS:</b> Digo yo que si estás en un campo de concentración no te da el cuerpo para ir así de rápido.</p>
+        <p><b>ADRIANA:</b> Tengo que estar ahí antes de que acabe la escena y queda poco tiempo.</p>
+        <p><b>INÉS:</b> Bueno para ir chapuceando no hacemos esta coreografía hija.</p>
+        <p><b>ADRIANA:</b> Me vas a decir tú cómo hacerlo. Si tengo que acabar ahí tendré que adaptarme.</p>
+        <p><b>INÉS:</b> Pues hija lo pensamos mejor o lo practicamos pero es que estos atajos quedan fatal.</p>
+        <p><b>ADRIANA:</b> Tía que seas tan perfeccionista me pone de los nervios.</p>
+        <p><b>INÉS:</b> Al revés, casi mejor que nos centremos en el proceso de la escena más que en el resultado digo yo no?</p>
+        <p><b>BEA:</b> Chicas que no me habéis dejado ni acabar el monólogo.</p>
+        <p><b>LAURA:</b> Chicas va, vaya tontería seguimos y ya lo vemos después.</p>
+        <p><b>INÉS:</b> Con las prisas de acabar nos va a salir una mierda de play, y lo sabéis.</p>
+        <h3>Scene V</h3>
+        <p class="dir">(Stage with a table and a phone, simulating an office. NIKITA is onstage talking on the phone)</p>
+        <p class="dir">(Skim reads proposal)</p>
+        <p><b>NIKITA KHRUSHCHEV:</b> Good afternoon, I have read your proposal for the changes in the R-7.</p>
+        <p><b>NARRATOR:</b> If that is what you call reading...</p>
+        <p><b>NIKITA:</b> You must understand that our resources must be invested only to our main target: a missile with a range of 8000 km so it can reach America.</p>
+        <p><b>NARRATOR:</b> Now taking Nikita Khrushchev seriously was as hard as taking my daughter’s tantrums seriously.</p>
+        <p><b>NIKITA:</b> I have had enough with you constantly persisting to make alterations on the project. If you continue down this road, we will have to take the necessary measures.</p>
+        <p><b>NARRATOR:</b> Here comes the threat...</p>
+        <p><b>NIKITA:</b> You don’t seem to be aware of the importance of this war missile, and your proposals are giving me the impression that you are not capable of building the R-7. If that is the case, speak now.</p>
+        <p><b>NARRATOR:</b> Ignorant. I told them that we needed to stay one step ahead of the Americans; that they already have the technology for a satellite, and they will not hesitate to use it against us. They could place imaging and communications satellites, and some ballistic missiles for them to pass through outer space during their flight. Now, THIS actually would endanger us.</p>
+        <p><b>NIKITA:</b> I feel that I am not making myself clear.</p>
+        <p><b>NARRATOR:</b> Actually, crystal clear: can’t hide stupidity.</p>
+        <p><b>NIKITA:</b> You have one job to do, and should I remind you that you were chosen to carry it out. However, the same way we chose you, we can choose any other engineer in the Soviet Union. Do not endanger our plans or your position.</p>
+        <h3>Scene VI</h3>
+        <p class="dir">(Doctors bring hospital bed out. Merge Sputnik sounds with heart monitor)</p>
+        <p><b>NARRATOR:</b> I carried out their projects. I built their missiles, as they wanted me to. I worked as hard as was humanly possible. Maybe even too hard. Some doctors advised me to stop, said it would seriously damage my health. But I didn’t listen. I kept working. I could not afford to take a break. I knew Khrushchev didn’t care about the space program. For him it was just propaganda to prove that we were better than the Americans. If I left, the program would be terminated. <i>(Sputnik sounds)</i> So I kept going, all or nothing <i>(pause)</i> In 1960 I had my first heart attack, when I went to the doctors they also informed me that I was suffering from a kidney problem. This would bring me to my death bed. But that wasn’t what killed me. The operation would have gone smoothly if it weren’t for my jaw. Remember that interrogation I had? With the two friendly guards? Remember the beating I took? Broke my jaw. The doctors couldn’t put the anesthetic tube down my throat, so they had to use other methods. They decided that Chinese oils were a good enough alternative. They caused a heart attack. I wonder what their reaction was when they realized that they had killed me. I guess it doesn’t matter now. Or does it? <i>(KOROLEV lies on the table)</i></p>
+      </div><a class="close" href="#written">Close</a></article><article class="piece" id="p-the-tie-that-strangled-my-dreams" hidden><p class="meta">Poem · Spring 2016</p><h2>The tie that strangled my dreams</h2><div class="ebody">
+        <p class="epi">For my father</p>
+        <p class="poem">ALONE I WAS WHEN I STOOD<br>IMPORTANT AND ELEGANT BEHIND MY SUIT.<br>SUPERFICIAL TALKS, CARELESS DAYS,<br>HEAVY BRIEFCASES,<br>I’M WANDERING THE WRONG WAY.<br>IT’S A FUNNY THING THAT PUTTING AND TAKING<br>ON AND OFF - OVER AND OVER - MY TIE<br>WILL BE WHAT I DO UNTIL I DIE.<br>YEARS GO BY,<br>PURSUING SUCCESS.<br>BUT I AM MISERABLE.<br>I DON’T UNDERSTAND,<br>I HAVE MONEY IN EXCESS.<br>SOON MY LIFE I LEFT BEHIND.<br>A CHOICE THAT SURELY, NO ONE<br>WOULD MAKE IN THEIR RIGHT MIND.<br>STEPPED OUT- SHUTTING<br>SOCIETY’S DOORS.<br>WALKED IN- OPENING<br>A LIFE OF MUD, THE ONE I OUGHT TO EXPLORE.<br>IN THIS LIFE I CHOOSE WHAT TO DO.<br>EVERY DAY: A SUNDAY OF FAMILY AND FRIENDS.<br>IN THIS LIFE I HAVE TIME. AND SPACE.<br>FOR EVERYTHING. AND NOTHING. DEPENDS<br>ON HOW GOOD THE COFFEE WILL TASTE.<br>IT’S THE LITTLE THINGS THAT MATTER,<br>HOW YOU APPRECIATE THEM TO GET RID OF PATTERN<br>THEY’RE NECESSARY TO THIS CHAPTER.<br>I’VE LEARNED TO MOLD AND BEND,<br>READY FOR WHATEVER LIFE GIVES ME.<br>ENJOYING WHILE I CAN,<br>NO LONGER WORRIED ON HOW MY LIFE WILL END,<br>I KNOW I WILL DIE A HAPPY MAN.</p>
+      </div><a class="close" href="#written">Close</a></article>
+    <nav class="rnav"><a class="prev" href="#"></a><a class="next" href="#"></a></nav>
+  </div>
+</div>
+
+<script>
+{
+  const nm=document.getElementById('name');
+  if(!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    const full=nm.textContent; nm.textContent=''; nm.classList.add('typing'); document.body.classList.add('intro');
+    let i=0;
+    setTimeout(function step(){
+      nm.textContent=full.slice(0,++i);
+      if(i<full.length) setTimeout(step, 90+Math.random()*90);
+      else setTimeout(()=>{ document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },400);
+    },700);
+  }
+  const rows=[...document.querySelectorAll('details.row')];
+  let quiet=false;
+  rows.forEach(r=>r.addEventListener('toggle',()=>{
+    if(!r.open||quiet) return;
+    rows.forEach(o=>{ if(o!==r) o.open=false; });
+    try{ history.replaceState(null,'','#'+r.id); }catch(e){}
+    requestAnimationFrame(()=>r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+  }));
+  const R=document.getElementById('reader'), arts=[...R.querySelectorAll('.piece')];
+  const pv=R.querySelector('.prev'), nx=R.querySelector('.next'), rk=R.querySelector('.rk');
+  function openPiece(a){
+    arts.forEach(x=>x.hidden=x!==a);
+    const i=arts.indexOf(a), p=arts[i-1], n=arts[i+1];
+    pv.hidden=!p; nx.hidden=!n;
+    if(p){ pv.href='#'+p.id.slice(2); pv.textContent='← '+p.querySelector('h2').textContent; }
+    if(n){ nx.href='#'+n.id.slice(2); nx.textContent=n.querySelector('h2').textContent+' →'; }
+    rk.textContent=(i+1)+' of '+arts.length;
+    R.hidden=false; document.body.classList.add('reading'); R.scrollTop=0;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>R.classList.add('on')));
+    R.querySelector('.rx').focus({preventScroll:true});
+  }
+  function closePiece(){ if(R.hidden) return; R.classList.remove('on'); document.body.classList.remove('reading'); setTimeout(()=>{R.hidden=true},300); }
+  R.querySelector('.rx').addEventListener('click',()=>{ location.hash='written'; });
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!R.hidden) location.hash='written'; });
+  function fromHash(){
+    const id=decodeURIComponent(location.hash.slice(1));
+    const a=id&&document.getElementById('p-'+id);
+    if(a){ quiet=true; document.getElementById('written').open=true; quiet=false; openPiece(a); return; }
+    closePiece(); if(!id) return;
+    const row=document.getElementById(id);
+    if(row&&row.classList.contains('row')){ quiet=true; row.open=true; quiet=false; requestAnimationFrame(()=>row.scrollIntoView({block:'start'})); }
+  }
+  addEventListener('hashchange',fromHash); fromHash();
+}
+</script>
+</body>
+</html>
