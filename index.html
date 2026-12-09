@@ -208,9 +208,19 @@ body{padding-bottom:96px}
 .home .rows{margin-top:auto}
 .home .contact-line{margin:22px 0 28px}
 body{padding-bottom:0}
+/* the fog photo shows only while the name types, then fades away */
+.veil{display:none;position:fixed;inset:0;z-index:0;background:#fff;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.veil.show{display:flex}
+.veil.on{opacity:1}
+.veil img{height:100%;width:auto;max-width:none;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to right,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+@media(max-aspect-ratio:3/4){.veil img{width:100%;height:100%;-webkit-mask-image:none;mask-image:none}}
+.home{position:relative;z-index:1}
+body.intro .contact-line{opacity:0}
+.contact-line{transition:opacity 1s ease}
 </style>
 </head>
 <body>
+<div class="veil" id="veil" aria-hidden="true"><img src="img/fog.jpg" alt=""></div>
 <div class="home">
 <header class="top">
   <h1 id="name" aria-label="Teresa Trueba Puyal">Teresa Trueba Puyal</h1>
@@ -501,11 +511,12 @@ body{padding-bottom:0}
   const nm=document.getElementById('name');
   if(!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches){
     const full=nm.textContent; nm.textContent=''; nm.classList.add('typing'); document.body.classList.add('intro');
+    const veil=document.getElementById('veil'); veil.classList.add('show'); requestAnimationFrame(()=>requestAnimationFrame(()=>veil.classList.add('on')));
     let i=0;
     setTimeout(function step(){
       nm.textContent=full.slice(0,++i);
       if(i<full.length) setTimeout(step, 90+Math.random()*90);
-      else setTimeout(()=>{ document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },400);
+      else setTimeout(()=>{ const veil=document.getElementById('veil'); veil.classList.remove('on'); setTimeout(()=>{ veil.classList.remove('show'); document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },1400); },900);
     },700);
   }
   const rows=[...document.querySelectorAll('details.row')];
