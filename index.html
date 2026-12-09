@@ -229,19 +229,24 @@ body.nopic .pic{opacity:0}
   .home:has(.row[open]) .contact-line{background:#fff;margin:0;padding:16px 16px 24px;border-bottom:1px solid var(--ink)}
 }
 @media (min-width:700px) and (min-aspect-ratio:1/1){
-  .pic{width:50vw;object-position:50% 70%}
-  body>.home{margin-left:50vw;background:#fff}
-  .top h1{position:fixed;left:24px;top:56px;z-index:2;max-width:calc(50vw - 48px);margin:0}
-  .top{padding-top:56px}
+  /* computer: the landscape fills the screen; everything sits on the clear sky on the left */
+  .pic{object-position:50% 0%}
+  .home{width:min(46vw,640px);min-height:0;display:block}
+  .home .top{padding:48px 24px 16px}
+  .home .rows{margin-top:8px;border-top-color:var(--ink)}
+  .row>summary{background:transparent;padding-top:12px;padding-bottom:12px}
+  .row>summary:hover{background:rgba(255,255,255,.4)}
+  .row[open]{background:#fff}
+  .home .contact-line{margin:16px 0 0}
+  .home:has(.row[open]) .contact-line{background:#fff;margin:0;padding:16px 24px 24px;border-bottom:1px solid var(--ink)}
   .panel{padding-left:24px!important}
-  .panel>*{max-width:640px}
+  .panel>*{max-width:none}
   .journal{grid-template-columns:minmax(0,1fr)!important}
-  .reader{left:50vw}
 }
 </style>
 </head>
 <body>
-<img class="pic" src="img/fog.jpg" alt="Teresa on a rock, seen from behind, facing a valley in fog">
+<picture><source media="(min-width: 700px) and (min-aspect-ratio: 1/1)" srcset="img/mountains.jpg"><img class="pic" src="img/fog.jpg" alt="Teresa on a rock, seen from behind, facing a valley in fog"></picture>
 <div class="home">
 <header class="top">
   <h1 id="name" aria-label="Teresa Trueba Puyal">Teresa Trueba Puyal</h1>
