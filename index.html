@@ -229,20 +229,8 @@ body.nopic .pic{opacity:0}
   .home:has(.row[open]) .contact-line{background:#fff;margin:0;padding:16px 16px 24px;border-bottom:1px solid var(--ink)}
 }
 @media (min-width:700px) and (min-aspect-ratio:1/1){
-  /* computer: no photo; the page sits on the left and an open row fills the right half */
+  /* computer: no photo, no split; name at the top, rows at the bottom edge, rows unfold in place */
   .pic{display:none}
-  .home{width:min(46vw,640px);min-height:0;display:block}
-  .home .top{padding:48px 24px 16px}
-  .home .rows{margin-top:8px;border-top-color:var(--ink)}
-  .row>summary{background:transparent;padding-top:12px;padding-bottom:12px}
-  .row>summary:hover{background:rgba(255,255,255,.4)}
-  .row[open]>summary{background:rgba(255,255,255,.55)}
-  .home .contact-line{margin:16px 0 0}
-  /* an open row shows its content in a white panel on the right half */
-  .row>.panel{position:fixed;top:0;right:0;width:50vw;height:100vh;overflow-y:auto;background:#fff;z-index:20;padding:24px 48px 64px!important;animation:panelin .35s ease}
-  .panel>*{max-width:none}
-  .row>.panel>.pclose{display:block;width:max-content;position:sticky;top:0;z-index:1;margin:0 0 28px auto;font:inherit;font-size:13px;background:#fff;border:0;border-bottom:1px solid var(--ink);padding:4px 0;cursor:pointer;color:var(--ink)}
-  .journal{grid-template-columns:minmax(0,1fr)!important}
 }
 .pclose{display:none}
 @keyframes panelin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
@@ -557,7 +545,7 @@ body.nopic .pic{opacity:0}
     if(!r.open||quiet) return;
     rows.forEach(o=>{ if(o!==r) o.open=false; });
     try{ history.replaceState(null,'','#'+r.id); }catch(e){}
-    if(!WIDE.matches) requestAnimationFrame(()=>r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+    requestAnimationFrame(()=>r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   }));
   const R=document.getElementById('reader'), arts=[...R.querySelectorAll('.piece')];
   const pv=R.querySelector('.prev'), nx=R.querySelector('.next'), rk=R.querySelector('.rk');
