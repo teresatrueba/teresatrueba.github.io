@@ -236,13 +236,16 @@ body.nopic .pic{opacity:0}
   .home .rows{margin-top:8px;border-top-color:var(--ink)}
   .row>summary{background:transparent;padding-top:12px;padding-bottom:12px}
   .row>summary:hover{background:rgba(255,255,255,.4)}
-  .row[open]{background:#fff}
+  .row[open]>summary{background:rgba(255,255,255,.55)}
   .home .contact-line{margin:16px 0 0}
-  .home:has(.row[open]) .contact-line{background:#fff;margin:0;padding:16px 24px 24px;border-bottom:1px solid var(--ink)}
-  .panel{padding-left:24px!important}
+  /* an open row shows its content in a white panel on the right half */
+  .row>.panel{position:fixed;top:0;right:0;width:50vw;height:100vh;overflow-y:auto;background:#fff;z-index:20;padding:56px 48px 64px!important;animation:panelin .35s ease}
   .panel>*{max-width:none}
+  .row>.panel>.pclose{display:block;width:max-content;position:sticky;top:0;margin:-32px 0 16px auto;font:inherit;font-size:13px;background:#fff;border:0;border-bottom:1px solid var(--ink);padding:4px 0;cursor:pointer;color:var(--ink)}
   .journal{grid-template-columns:minmax(0,1fr)!important}
 }
+.pclose{display:none}
+@keyframes panelin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -545,13 +548,16 @@ body.nopic .pic{opacity:0}
     },700);
   }
   addEventListener('pageshow',e=>{ if(e.persisted){ document.body.classList.remove('intro','nopic'); nm.textContent='Teresa Trueba Puyal'; nm.classList.remove('typing'); } });
+  const WIDE=matchMedia('(min-width: 700px) and (min-aspect-ratio: 1/1)');
   const rows=[...document.querySelectorAll('details.row')];
+  rows.forEach(r=>{ const pn=r.querySelector('.panel'); if(!pn) return; const b=document.createElement('button'); b.type='button'; b.className='pclose'; b.textContent='Close'; b.addEventListener('click',()=>{ r.open=false; try{history.replaceState(null,'',location.pathname+location.search)}catch(e){} }); pn.prepend(b); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && WIDE.matches && document.getElementById('reader').hidden) rows.forEach(r=>r.open=false); });
   let quiet=false;
   rows.forEach(r=>r.addEventListener('toggle',()=>{
     if(!r.open||quiet) return;
     rows.forEach(o=>{ if(o!==r) o.open=false; });
     try{ history.replaceState(null,'','#'+r.id); }catch(e){}
-    requestAnimationFrame(()=>r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+    if(!WIDE.matches) requestAnimationFrame(()=>r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
   }));
   const R=document.getElementById('reader'), arts=[...R.querySelectorAll('.piece')];
   const pv=R.querySelector('.prev'), nx=R.querySelector('.next'), rk=R.querySelector('.rk');
