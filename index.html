@@ -229,8 +229,8 @@ body.nopic .pic{opacity:0}
   .home:has(.row[open]) .contact-line{background:#fff;margin:0;padding:16px 16px 24px;border-bottom:1px solid var(--ink)}
 }
 @media (min-width:700px) and (min-aspect-ratio:1/1){
-  /* computer: the landscape fills the screen; everything sits on the clear sky on the left */
-  .pic{object-position:50% 0%}
+  /* computer: no photo; the page sits on the left and an open row fills the right half */
+  .pic{display:none}
   .home{width:min(46vw,640px);min-height:0;display:block}
   .home .top{padding:48px 24px 16px}
   .home .rows{margin-top:8px;border-top-color:var(--ink)}
@@ -239,9 +239,9 @@ body.nopic .pic{opacity:0}
   .row[open]>summary{background:rgba(255,255,255,.55)}
   .home .contact-line{margin:16px 0 0}
   /* an open row shows its content in a white panel on the right half */
-  .row>.panel{position:fixed;top:0;right:0;width:50vw;height:100vh;overflow-y:auto;background:#fff;z-index:20;padding:56px 48px 64px!important;animation:panelin .35s ease}
+  .row>.panel{position:fixed;top:0;right:0;width:50vw;height:100vh;overflow-y:auto;background:#fff;z-index:20;padding:24px 48px 64px!important;animation:panelin .35s ease}
   .panel>*{max-width:none}
-  .row>.panel>.pclose{display:block;width:max-content;position:sticky;top:0;margin:-32px 0 16px auto;font:inherit;font-size:13px;background:#fff;border:0;border-bottom:1px solid var(--ink);padding:4px 0;cursor:pointer;color:var(--ink)}
+  .row>.panel>.pclose{display:block;width:max-content;position:sticky;top:0;z-index:1;margin:0 0 28px auto;font:inherit;font-size:13px;background:#fff;border:0;border-bottom:1px solid var(--ink);padding:4px 0;cursor:pointer;color:var(--ink)}
   .journal{grid-template-columns:minmax(0,1fr)!important}
 }
 .pclose{display:none}
@@ -249,7 +249,7 @@ body.nopic .pic{opacity:0}
 </style>
 </head>
 <body>
-<picture><source media="(min-width: 700px) and (min-aspect-ratio: 1/1)" srcset="img/mountains.jpg"><img class="pic" src="img/fog.jpg" alt="Teresa on a rock, seen from behind, facing a valley in fog"></picture>
+<picture><img class="pic" src="img/fog.jpg" alt="Teresa on a rock, seen from behind, facing a valley in fog"></picture>
 <div class="home">
 <header class="top">
   <h1 id="name" aria-label="Teresa Trueba Puyal">Teresa Trueba Puyal</h1>
@@ -544,7 +544,7 @@ body.nopic .pic{opacity:0}
     setTimeout(function step(){
       nm.textContent=full.slice(0,++i);
       if(i<full.length) setTimeout(step, 90+Math.random()*90);
-      else setTimeout(()=>{ document.body.classList.remove('nopic'); setTimeout(()=>{ document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },1400); },600);
+      else setTimeout(()=>{ const wide=matchMedia('(min-width: 700px) and (min-aspect-ratio: 1/1)').matches; document.body.classList.remove('nopic'); setTimeout(()=>{ document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); }, wide?300:1400); },600);
     },700);
   }
   addEventListener('pageshow',e=>{ if(e.persisted){ document.body.classList.remove('intro','nopic'); nm.textContent='Teresa Trueba Puyal'; nm.classList.remove('typing'); } });
