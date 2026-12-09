@@ -220,7 +220,8 @@ body.intro .contact-line{opacity:0}
 .contact-line{transition:opacity 1s ease}
 /* COMPUTER: split sides — the photo whole on the left, the page on the right. PHONE: photo only while the name types. */
 .sidepic{display:none}
-@media (min-width:1000px) and (min-aspect-ratio:1/1){
+@media (min-width:700px) and (min-aspect-ratio:1/1){
+  .veil{display:none!important}
   .sidepic{display:block;position:fixed;left:0;top:0;width:50vw;height:100vh;object-fit:cover;object-position:50% 70%;z-index:0}
   .home,.contact-line,.rows{}
   body>.home{margin-left:50vw}
@@ -521,7 +522,7 @@ body.intro .contact-line{opacity:0}
 
 <script>
 {
-  const SPLIT=matchMedia('(min-width: 1000px) and (min-aspect-ratio: 1/1)');
+  const SPLIT=matchMedia('(min-width: 700px) and (min-aspect-ratio: 1/1)');
   const nm=document.getElementById('name');
   if(!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches){
     const full=nm.textContent; nm.textContent=''; nm.classList.add('typing'); document.body.classList.add('intro');
