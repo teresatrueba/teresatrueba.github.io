@@ -23,7 +23,7 @@ h1{margin:0 0 14px;font-size:36px;font-weight:400;line-height:1.1;letter-spacing
 .say{margin:0;font-size:16px;line-height:1.55;transition:opacity 1s ease}
 h1.typing::after{content:"";display:inline-block;width:2px;height:.85em;margin-left:4px;background:var(--ink);vertical-align:-.04em;animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
-body.intro .say,body.intro .top .small,body.intro .rows,body.nopic .fog{opacity:0}
+body.intro .say,body.intro .top .small,body.intro .rows,body.intro .contact-line{opacity:0}
 .rows{transition:opacity 1.2s ease}
 .fog{transition:opacity 1.6s ease}
 .label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
@@ -208,33 +208,39 @@ body{padding-bottom:96px}
 .home .rows{margin-top:auto}
 .home .contact-line{margin:22px 0 28px}
 body{padding-bottom:0}
-/* the fog photo shows only while the name types, then fades away */
-.veil{display:none;position:fixed;inset:0;z-index:0;background:#fff;justify-content:center;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
-.veil.show{display:flex}
-.veil.on{opacity:1}
-.veil img{width:100%;height:100%;object-fit:cover;object-position:50% 92%}
-@media(max-aspect-ratio:1/1){.veil img{object-position:50% 50%}}
+/* PHOTO + SEQUENCE: white page, the name types, then the photo appears, then the rest.
+   Phone: the photo stays as the background and the rows sit on its sky.
+   Computer: the photo fills the left half (name on its sky), the rows sit on the right. */
+.pic{position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:cover;object-position:50% 50%;z-index:0;transition:opacity 1.4s ease}
+body.nopic .pic{opacity:0}
+.say,.rows,.contact-line,.top .small{transition:opacity 1s ease}
 .home{position:relative;z-index:1}
-body:not(.intro) .veil{display:none!important}
-body.intro .contact-line{opacity:0}
-.contact-line{transition:opacity 1s ease}
-/* COMPUTER: split sides — the photo whole on the left, the page on the right. PHONE: photo only while the name types. */
-.sidepic{display:none}
+@media not all and (min-width:700px) and (min-aspect-ratio:1/1){
+  .home{min-height:100svh}
+  .home .rows{margin-top:28px;border-top-color:var(--ink)}
+  .row>summary{background:transparent}
+  .row>summary:hover{background:rgba(255,255,255,.5)}
+  .row[open]{background:#fff}
+  .top{padding:28px 16px 18px}
+  .top h1{font-size:32px;margin-bottom:8px}
+  .home .rows{margin-top:4px}
+  .row>summary{padding-top:11px;padding-bottom:11px}
+  .home .contact-line{margin:14px 0 0}
+}
 @media (min-width:700px) and (min-aspect-ratio:1/1){
-  .veil{display:none!important}
-  .sidepic{display:block;position:fixed;left:0;top:0;width:50vw;height:100vh;object-fit:cover;object-position:50% 70%;z-index:0}
-  .home,.contact-line,.rows{}
-  body>.home{margin-left:50vw}
+  .pic{width:50vw;object-position:50% 70%}
+  body>.home{margin-left:50vw;background:#fff}
+  .top h1{position:fixed;left:24px;top:56px;z-index:2;max-width:calc(50vw - 48px);margin:0}
+  .top{padding-top:56px}
   .panel{padding-left:24px!important}
   .panel>*{max-width:640px}
-  @media(min-width:1000px){.journal{grid-template-columns:minmax(0,1fr)!important}}
+  .journal{grid-template-columns:minmax(0,1fr)!important}
   .reader{left:50vw}
 }
 </style>
 </head>
 <body>
-<img class="sidepic" src="img/fog.jpg" alt="Teresa on a rock, seen from behind, facing a valley in fog">
-<div class="veil" id="veil" aria-hidden="true"><img src="img/fog.jpg" alt=""></div>
+<img class="pic" src="img/fog.jpg" alt="Teresa on a rock, seen from behind, facing a valley in fog">
 <div class="home">
 <header class="top">
   <h1 id="name" aria-label="Teresa Trueba Puyal">Teresa Trueba Puyal</h1>
@@ -522,19 +528,17 @@ body.intro .contact-line{opacity:0}
 
 <script>
 {
-  const SPLIT=matchMedia('(min-width: 700px) and (min-aspect-ratio: 1/1)');
   const nm=document.getElementById('name');
   if(!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches){
-    const full=nm.textContent; nm.textContent=''; nm.classList.add('typing'); document.body.classList.add('intro');
-    const veil=document.getElementById('veil'); if(SPLIT.matches){ veil.remove(); } else veil.classList.add('show'); requestAnimationFrame(()=>requestAnimationFrame(()=>veil.classList.add('on')));
+    const full=nm.textContent; nm.textContent=''; nm.classList.add('typing'); document.body.classList.add('intro','nopic');
     let i=0;
     setTimeout(function step(){
       nm.textContent=full.slice(0,++i);
       if(i<full.length) setTimeout(step, 90+Math.random()*90);
-      else setTimeout(()=>{ const veil=document.getElementById('veil'); if(veil) veil.classList.remove('on'); setTimeout(()=>{ if(veil) veil.remove(); document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },1400); },900);
+      else setTimeout(()=>{ document.body.classList.remove('nopic'); setTimeout(()=>{ document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },1400); },600);
     },700);
   }
-  addEventListener('pageshow',e=>{ if(e.persisted){ const v=document.getElementById('veil'); if(v) v.remove(); document.body.classList.remove('intro'); nm.textContent='Teresa Trueba Puyal'; nm.classList.remove('typing'); } });
+  addEventListener('pageshow',e=>{ if(e.persisted){ document.body.classList.remove('intro','nopic'); nm.textContent='Teresa Trueba Puyal'; nm.classList.remove('typing'); } });
   const rows=[...document.querySelectorAll('details.row')];
   let quiet=false;
   rows.forEach(r=>r.addEventListener('toggle',()=>{
