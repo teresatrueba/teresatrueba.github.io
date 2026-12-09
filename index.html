@@ -215,11 +215,24 @@ body{padding-bottom:0}
 .veil img{width:100%;height:100%;object-fit:cover;object-position:50% 92%}
 @media(max-aspect-ratio:1/1){.veil img{object-position:50% 50%}}
 .home{position:relative;z-index:1}
+body:not(.intro) .veil{display:none!important}
 body.intro .contact-line{opacity:0}
 .contact-line{transition:opacity 1s ease}
+/* COMPUTER: split sides — the photo whole on the left, the page on the right. PHONE: photo only while the name types. */
+.sidepic{display:none}
+@media (min-width:1000px) and (min-aspect-ratio:1/1){
+  .sidepic{display:block;position:fixed;left:0;top:0;width:50vw;height:100vh;object-fit:cover;object-position:50% 70%;z-index:0}
+  .home,.contact-line,.rows{}
+  body>.home{margin-left:50vw}
+  .panel{padding-left:24px!important}
+  .panel>*{max-width:640px}
+  @media(min-width:1000px){.journal{grid-template-columns:minmax(0,1fr)!important}}
+  .reader{left:50vw}
+}
 </style>
 </head>
 <body>
+<img class="sidepic" src="img/fog.jpg" alt="Teresa on a rock, seen from behind, facing a valley in fog">
 <div class="veil" id="veil" aria-hidden="true"><img src="img/fog.jpg" alt=""></div>
 <div class="home">
 <header class="top">
@@ -508,17 +521,19 @@ body.intro .contact-line{opacity:0}
 
 <script>
 {
+  const SPLIT=matchMedia('(min-width: 1000px) and (min-aspect-ratio: 1/1)');
   const nm=document.getElementById('name');
   if(!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches){
     const full=nm.textContent; nm.textContent=''; nm.classList.add('typing'); document.body.classList.add('intro');
-    const veil=document.getElementById('veil'); veil.classList.add('show'); requestAnimationFrame(()=>requestAnimationFrame(()=>veil.classList.add('on')));
+    const veil=document.getElementById('veil'); if(SPLIT.matches){ veil.remove(); } else veil.classList.add('show'); requestAnimationFrame(()=>requestAnimationFrame(()=>veil.classList.add('on')));
     let i=0;
     setTimeout(function step(){
       nm.textContent=full.slice(0,++i);
       if(i<full.length) setTimeout(step, 90+Math.random()*90);
-      else setTimeout(()=>{ const veil=document.getElementById('veil'); veil.classList.remove('on'); setTimeout(()=>{ veil.classList.remove('show'); document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },1400); },900);
+      else setTimeout(()=>{ const veil=document.getElementById('veil'); if(veil) veil.classList.remove('on'); setTimeout(()=>{ if(veil) veil.remove(); document.body.classList.remove('intro'); setTimeout(()=>nm.classList.remove('typing'),1600); },1400); },900);
     },700);
   }
+  addEventListener('pageshow',e=>{ if(e.persisted){ const v=document.getElementById('veil'); if(v) v.remove(); document.body.classList.remove('intro'); nm.textContent='Teresa Trueba Puyal'; nm.classList.remove('typing'); } });
   const rows=[...document.querySelectorAll('details.row')];
   let quiet=false;
   rows.forEach(r=>r.addEventListener('toggle',()=>{
